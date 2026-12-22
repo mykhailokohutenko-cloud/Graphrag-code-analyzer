@@ -1,0 +1,16 @@
+# Replace {$GRAPHRAG_DOMAIN:localhost} with your real domain in .env (e.g. GRAPHRAG_DOMAIN=auragraph.dev)
+# Caddy automatically provisions and renews Let's Encrypt HTTPS certificates.
+
+{$GRAPHRAG_DOMAIN:localhost} {
+    encode gzip zstd
+
+    reverse_proxy graphrag:8010 {
+        header_up X-Forwarded-Proto {scheme}
+        header_up X-Real-IP {remote_host}
+    }
+
+    header {
+        Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+        -Server
+    }
+}

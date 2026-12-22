@@ -1,0 +1,100 @@
+{
+  "description": "6 gold scenarios across psf/requests, pallets/flask, and encode/httpx for thesis evaluation.",
+  "targets": {
+    "requests": {
+      "files": ["requests/src/requests/models.py"]
+    },
+    "flask": {
+      "files": ["flask/src/flask/app.py", "flask/src/flask/ctx.py"]
+    },
+    "httpx": {
+      "files": ["httpx/httpx/_client.py", "httpx/httpx/_models.py"]
+    }
+  },
+  "scenarios": [
+    {
+      "target": "requests",
+      "query": "Как формируется и подготавливается запрос?",
+      "gold_qnames": [
+        "Request",
+        "Request.prepare",
+        "PreparedRequest",
+        "PreparedRequest.prepare",
+        "PreparedRequest.prepare_url",
+        "PreparedRequest.prepare_headers",
+        "PreparedRequest.prepare_body"
+      ]
+    },
+    {
+      "target": "requests",
+      "query": "Как обрабатываются ошибки, редиректы или контекст выполнения?",
+      "gold_qnames": [
+        "Response",
+        "Response.raise_for_status",
+        "Response.is_redirect",
+        "Response.is_permanent_redirect",
+        "Response.next",
+        "Response.__enter__",
+        "Response.__exit__",
+        "Response.close"
+      ]
+    },
+    {
+      "target": "flask",
+      "query": "Как формируется и подготавливается запрос?",
+      "gold_qnames": [
+        "Flask.wsgi_app",
+        "Flask.full_dispatch_request",
+        "Flask.preprocess_request",
+        "Flask.dispatch_request",
+        "Flask.make_response",
+        "Flask.process_response",
+        "Flask.finalize_request"
+      ]
+    },
+    {
+      "target": "flask",
+      "query": "Как обрабатываются ошибки, редиректы или контекст выполнения?",
+      "gold_qnames": [
+        "Flask.handle_http_exception",
+        "Flask.handle_user_exception",
+        "Flask.handle_exception",
+        "Flask.raise_routing_exception",
+        "AppContext",
+        "AppContext.push",
+        "AppContext.pop",
+        "Flask.app_context",
+        "Flask.request_context"
+      ]
+    },
+    {
+      "target": "httpx",
+      "query": "Как формируется и подготавливается запрос?",
+      "gold_qnames": [
+        "Request",
+        "Request.__init__",
+        "Request._prepare",
+        "BaseClient.build_request",
+        "BaseClient._merge_url",
+        "BaseClient._merge_headers",
+        "BaseClient._merge_queryparams",
+        "BaseClient._merge_cookies"
+      ]
+    },
+    {
+      "target": "httpx",
+      "query": "Как обрабатываются ошибки, редиректы или контекст выполнения?",
+      "gold_qnames": [
+        "Client._send_handling_redirects",
+        "AsyncClient._send_handling_redirects",
+        "Client._send_single_request",
+        "AsyncClient._send_single_request",
+        "Response.raise_for_status",
+        "Response.is_redirect",
+        "Response.has_redirect_location",
+        "Client.close",
+        "AsyncClient.aclose"
+      ]
+    }
+  ]
+}

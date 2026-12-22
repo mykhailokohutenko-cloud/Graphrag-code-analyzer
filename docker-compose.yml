@@ -1,0 +1,39 @@
+services:
+  graphrag:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: graphrag-analyzer
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - GRAPHRAG_CLOUD_MODE=1
+    volumes:
+      - graphrag_data:/app/.graphrag
+    expose:
+      - "8010"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8010/api/health', timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: graphrag-caddy
+    restart: unless-stopped
+    depends_on:
+      - graphrag
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  graphrag_data:
+  caddy_data:
+  caddy_config:

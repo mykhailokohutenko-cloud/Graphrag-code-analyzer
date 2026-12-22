@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+dist/
+build/
+
+# Secrets & local env
+.env
+.env.*
+!.env.example
+
+# Local GraphRAG index & caches
+.graphrag/
+*.db
+*.db-shm
+*.db-wal
+*.pkl
+
+# IDE & tools
+.pytest_cache/
+.ruff_cache/
+.vscode/
+.DS_Store
+
+# Desktop & Rust build artifacts
+desktop/node_modules/
+desktop/build_tmp/
+desktop/src-tauri/target/
+desktop/src-tauri/binaries/*.exe
+desktop/src-tauri/gen/
+rust_core/target/
+benchmarks/out/
+src/.graphrag/

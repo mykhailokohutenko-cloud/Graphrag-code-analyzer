@@ -1,0 +1,223 @@
+{
+  "model_key": "hash:bow-128",
+  "graph_stats": {
+    "requests": {
+      "nodes_total": 48,
+      "edges_total": 69,
+      "nodes_by_type": {
+        "class": 5,
+        "method": 43
+      },
+      "edges_by_type": {
+        "contains_method": 43,
+        "inherits": 3,
+        "calls": 23
+      },
+      "edges_by_confidence": {
+        "exact": 68,
+        "inferred": 1
+      },
+      "baseline_chars": 41462,
+      "baseline_est_tokens": 10365
+    },
+    "flask": {
+      "nodes_total": 68,
+      "edges_total": 113,
+      "nodes_by_type": {
+        "function": 8,
+        "class": 3,
+        "method": 57
+      },
+      "edges_by_type": {
+        "contains_method": 57,
+        "calls": 56
+      },
+      "edges_by_confidence": {
+        "exact": 94,
+        "inferred": 19
+      },
+      "baseline_chars": 86041,
+      "baseline_est_tokens": 21510
+    },
+    "httpx": {
+      "nodes_total": 178,
+      "edges_total": 299,
+      "nodes_by_type": {
+        "function": 9,
+        "class": 13,
+        "method": 156
+      },
+      "edges_by_type": {
+        "calls": 138,
+        "contains_method": 158,
+        "inherits": 3
+      },
+      "edges_by_confidence": {
+        "exact": 271,
+        "inferred": 28
+      },
+      "baseline_chars": 110410,
+      "baseline_est_tokens": 27602
+    }
+  },
+  "scenarios": [
+    {
+      "target": "requests",
+      "query": "Как формируется и подготавливается запрос?",
+      "gold_total": 7,
+      "cosine_top8": {
+        "recall": 0.1429,
+        "hits": 1,
+        "subgraph_edges": 6
+      },
+      "graphrag_v2": {
+        "recall": 0.4286,
+        "hits": 3,
+        "subgraph_edges": 9,
+        "context_chars": 13874,
+        "compression_ratio": 2.99,
+        "savings_pct": 66.54,
+        "selected_nodes": [
+          "requests/src/requests/models.py::RequestEncodingMixin._encode_params",
+          "requests/src/requests/models.py::RequestEncodingMixin.path_url",
+          "requests/src/requests/models.py::PreparedRequest",
+          "requests/src/requests/models.py::RequestEncodingMixin",
+          "requests/src/requests/models.py::RequestEncodingMixin._encode_files",
+          "requests/src/requests/models.py::PreparedRequest.prepare_body",
+          "requests/src/requests/models.py::PreparedRequest.prepare_url"
+        ]
+      }
+    },
+    {
+      "target": "requests",
+      "query": "Как обрабатываются ошибки, редиректы или контекст выполнения?",
+      "gold_total": 8,
+      "cosine_top8": {
+        "recall": 0.0,
+        "hits": 0,
+        "subgraph_edges": 6
+      },
+      "graphrag_v2": {
+        "recall": 0.0,
+        "hits": 0,
+        "subgraph_edges": 9,
+        "context_chars": 13874,
+        "compression_ratio": 2.99,
+        "savings_pct": 66.54,
+        "selected_nodes": [
+          "requests/src/requests/models.py::RequestEncodingMixin._encode_params",
+          "requests/src/requests/models.py::RequestEncodingMixin.path_url",
+          "requests/src/requests/models.py::PreparedRequest",
+          "requests/src/requests/models.py::RequestEncodingMixin",
+          "requests/src/requests/models.py::RequestEncodingMixin._encode_files",
+          "requests/src/requests/models.py::PreparedRequest.prepare_body",
+          "requests/src/requests/models.py::PreparedRequest.prepare_url"
+        ]
+      }
+    },
+    {
+      "target": "flask",
+      "query": "Как формируется и подготавливается запрос?",
+      "gold_total": 7,
+      "cosine_top8": {
+        "recall": 0.0,
+        "hits": 0,
+        "subgraph_edges": 7
+      },
+      "graphrag_v2": {
+        "recall": 0.0,
+        "hits": 0,
+        "subgraph_edges": 2,
+        "context_chars": 3741,
+        "compression_ratio": 23.0,
+        "savings_pct": 95.65,
+        "selected_nodes": [
+          "flask/src/flask/app.py::add_ctx",
+          "flask/src/flask/app.py::remove_ctx",
+          "flask/src/flask/app.py::_make_timedelta",
+          "flask/src/flask/app.py::Flask.__init_subclass__"
+        ]
+      }
+    },
+    {
+      "target": "flask",
+      "query": "Как обрабатываются ошибки, редиректы или контекст выполнения?",
+      "gold_total": 9,
+      "cosine_top8": {
+        "recall": 0.0,
+        "hits": 0,
+        "subgraph_edges": 7
+      },
+      "graphrag_v2": {
+        "recall": 0.0,
+        "hits": 0,
+        "subgraph_edges": 2,
+        "context_chars": 3741,
+        "compression_ratio": 23.0,
+        "savings_pct": 95.65,
+        "selected_nodes": [
+          "flask/src/flask/app.py::add_ctx",
+          "flask/src/flask/app.py::remove_ctx",
+          "flask/src/flask/app.py::_make_timedelta",
+          "flask/src/flask/app.py::Flask.__init_subclass__"
+        ]
+      }
+    },
+    {
+      "target": "httpx",
+      "query": "Как формируется и подготавливается запрос?",
+      "gold_total": 8,
+      "cosine_top8": {
+        "recall": 0.0,
+        "hits": 0,
+        "subgraph_edges": 4
+      },
+      "graphrag_v2": {
+        "recall": 0.0,
+        "hits": 0,
+        "subgraph_edges": 6,
+        "context_chars": 8219,
+        "compression_ratio": 13.43,
+        "savings_pct": 92.56,
+        "selected_nodes": [
+          "httpx/httpx/_models.py::Response.is_server_error",
+          "httpx/httpx/_models.py::Response.iter_bytes",
+          "httpx/httpx/_models.py::Response.aiter_bytes",
+          "httpx/httpx/_models.py::Response._get_content_decoder",
+          "httpx/httpx/_models.py::Response.iter_raw",
+          "httpx/httpx/_models.py::Response.aiter_raw",
+          "httpx/httpx/_models.py::Response.aiter_text",
+          "httpx/httpx/_models.py::Response.iter_text"
+        ]
+      }
+    },
+    {
+      "target": "httpx",
+      "query": "Как обрабатываются ошибки, редиректы или контекст выполнения?",
+      "gold_total": 9,
+      "cosine_top8": {
+        "recall": 0.0,
+        "hits": 0,
+        "subgraph_edges": 4
+      },
+      "graphrag_v2": {
+        "recall": 0.0,
+        "hits": 0,
+        "subgraph_edges": 6,
+        "context_chars": 8219,
+        "compression_ratio": 13.43,
+        "savings_pct": 92.56,
+        "selected_nodes": [
+          "httpx/httpx/_models.py::Response.is_server_error",
+          "httpx/httpx/_models.py::Response.iter_bytes",
+          "httpx/httpx/_models.py::Response.aiter_bytes",
+          "httpx/httpx/_models.py::Response._get_content_decoder",
+          "httpx/httpx/_models.py::Response.iter_raw",
+          "httpx/httpx/_models.py::Response.aiter_raw",
+          "httpx/httpx/_models.py::Response.aiter_text",
+          "httpx/httpx/_models.py::Response.iter_text"
+        ]
+      }
+    }
+  ]
+}

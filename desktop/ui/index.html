@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>GraphRAG — Запуск...</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #0d0d0f;
+      color: #f3efe6;
+      font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      user-select: none;
+    }
+    #boot-graph {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .splash-topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 0 12px;
+      z-index: 10;
+    }
+    .win-controls {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .win-btn {
+      width: 32px;
+      height: 28px;
+      border: 1px solid transparent;
+      border-radius: 7px;
+      background: transparent;
+      color: #9e9a92;
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .win-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: #f3efe6;
+    }
+    .win-btn.close:hover {
+      background: rgba(220, 68, 68, 0.85);
+      color: #fff;
+    }
+    .boot-center {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 5;
+    }
+    .boot-text {
+      text-align: center;
+      padding: 18px 28px;
+      background: transparent;
+    }
+    .title {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: #f6efe0;
+      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.9);
+    }
+    .sub {
+      margin-top: 7px;
+      font-size: 12px;
+      color: #a8a296;
+      max-width: 420px;
+      line-height: 1.4;
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.9);
+    }
+  </style>
+</head>
+<body>
+  <canvas id="boot-graph"></canvas>
+
+  <header class="splash-topbar" data-tauri-drag-region>
+    <div class="win-controls">
+      <button class="win-btn" id="sp-min" type="button" title="Свернуть">&#x2500;</button>
+      <button class="win-btn" id="sp-max" type="button" title="Развернуть">&#x25A1;</button>
+      <button class="win-btn close" id="sp-close" type="button" title="Закрыть">&#x2715;</button>
+    </div>
+  </header>
+
+  <main class="boot-center">
+    <div class="boot-text">
+      <div class="title">GRAPHRAG</div>
+      <div class="sub">Initializing local engine...</div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const tauriInvoke = window.__TAURI_INTERNALS__ && typeof window.__TAURI_INTERNALS__.invoke === "function"
+        ? (cmd) => window.__TAURI_INTERNALS__.invoke(cmd).catch(() => {})
+        : () => {};
+      document.getElementById("sp-min").addEventListener("click", () => tauriInvoke("win_minimize"));
+      document.getElementById("sp-max").addEventListener("click", () => tauriInvoke("win_toggle_max"));
+      document.getElementById("sp-close").addEventListener("click", () => tauriInvoke("win_close"));
+
+      window.__bootTarget = 0.25;
+      let currentProgress = 0.05;
+
+      const canvas = document.getElementById("boot-graph");
+      const ctx = canvas.getContext("2d");
+      let w = 0, h = 0, dpr = 1;
+      let nodes = [];
+      let edges = [];
+      const startTime = performance.now();
+
+      function buildGraph() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = window.innerWidth;
+        h = window.innerHeight;
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const cx = w * 0.5;
+        const cy = h * 0.5;
+        const minClear = Math.min(w, h) * 0.16;
+        const maxR = Math.hypot(w * 0.54, h * 0.54);
+        const rings = [
+          { count: 14, rRatio: 0.19 },
+          { count: 22, rRatio: 0.34 },
+          { count: 28, rRatio: 0.51 },
+          { count: 32, rRatio: 0.69 },
+          { count: 36, rRatio: 0.88 }
+        ];
+
+        nodes = [];
+        edges = [];
+        let ringStarts = [];
+
+        rings.forEach((ring, rIdx) => {
+          ringStarts.push(nodes.length);
+          const baseR = Math.max(minClear + rIdx * 34, maxR * ring.rRatio);
+          for (let i = 0; i < ring.count; i++) {
+            const angle = (i / ring.count) * Math.PI * 2 + rIdx * 0.27 + ((i % 2) * 0.06);
+            const jitter = ((i * 11 + rIdx * 17) % 21 - 10) * 2.2;
+            const r = baseR + jitter;
+            nodes.push({
+              x: cx + Math.cos(angle) * r,
+              y: cy + Math.sin(angle) * r,
+              ring: rIdx,
+              threshold: (rIdx / rings.length) * 0.82 + (i / ring.count) * 0.12,
+              radius: (i % 4 === 0 ? 3.0 : 2.1),
+              accent: (i + rIdx) % 5 === 0
+            });
+          }
+        });
+
+        for (let rIdx = 0; rIdx < rings.length; rIdx++) {
+          const start = ringStarts[rIdx];
+          const len = rings[rIdx].count;
+          for (let i = 0; i < len; i++) {
+            const a = start + i;
+            const b = start + ((i + 1) % len);
+            edges.push({ a, b, threshold: Math.max(nodes[a].threshold, nodes[b].threshold) });
+            if (rIdx + 1 < rings.length) {
+              const nextStart = ringStarts[rIdx + 1];
+              const nextLen = rings[rIdx + 1].count;
+              const targetIdx = Math.floor((i / len) * nextLen);
+              const c = nextStart + (targetIdx % nextLen);
+              edges.push({ a, b: c, threshold: nodes[c].threshold });
+              const d = nextStart + ((targetIdx + 1) % nextLen);
+              edges.push({ a, b: d, threshold: nodes[d].threshold + 0.02 });
+              if (i % 3 === 0) {
+                const e = nextStart + ((targetIdx + 2) % nextLen);
+                edges.push({ a, b: e, threshold: nodes[e].threshold + 0.04 });
+              }
+            }
+          }
+        }
+      }
+
+      function render(now) {
+        const t = (now - startTime) / 1000;
+        const autoTarget = Math.min(0.92, 0.18 + t * 0.16);
+        const target = Math.max(window.__bootTarget || 0.25, autoTarget);
+        currentProgress += (target - currentProgress) * 0.06;
+
+        ctx.clearRect(0, 0, w, h);
+
+        const bgGrad = ctx.createRadialGradient(w * 0.5, h * 0.5, 30, w * 0.5, h * 0.5, Math.max(w, h) * 0.65);
+        bgGrad.addColorStop(0, "rgba(235, 198, 120, 0.08)");
+        bgGrad.addColorStop(0.5, "rgba(18, 18, 22, 0.25)");
+        bgGrad.addColorStop(1, "rgba(13, 13, 15, 0)");
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.lineWidth = 1;
+        for (let i = 0; i < edges.length; i++) {
+          const e = edges[i];
+          const p = Math.max(0, Math.min(1, (currentProgress - e.threshold) / 0.12));
+          if (p <= 0) continue;
+          const na = nodes[e.a];
+          const nb = nodes[e.b];
+          const ex = na.x + (nb.x - na.x) * p;
+          const ey = na.y + (nb.y - na.y) * p;
+          const breathe = 0.16 + 0.07 * Math.sin(t * 2.0 + i * 0.2);
+          ctx.strokeStyle = (na.accent || nb.accent)
+            ? `rgba(95, 212, 179, ${(breathe * p).toFixed(3)})`
+            : `rgba(235, 198, 120, ${(breathe * p).toFixed(3)})`;
+          ctx.beginPath();
+          ctx.moveTo(na.x, na.y);
+          ctx.lineTo(ex, ey);
+          ctx.stroke();
+        }
+
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          const p = Math.max(0, Math.min(1, (currentProgress - n.threshold) / 0.10));
+          if (p <= 0) continue;
+          const pulse = 0.65 + 0.35 * Math.sin(t * 2.6 + i * 0.5);
+          ctx.fillStyle = n.accent
+            ? `rgba(95, 212, 179, ${(0.85 * p * pulse).toFixed(3)})`
+            : `rgba(235, 198, 120, ${(0.88 * p * pulse).toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.radius * (0.6 + 0.4 * p), 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        requestAnimationFrame(render);
+      }
+
+      window.addEventListener("resize", buildGraph);
+      buildGraph();
+      requestAnimationFrame(render);
+    })();
+  </script>
+</body>
+</html>

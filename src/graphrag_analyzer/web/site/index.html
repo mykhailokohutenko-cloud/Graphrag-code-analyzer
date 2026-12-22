@@ -1,0 +1,1747 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GRAPHRAG — Topological Code Intelligence</title>
+  <link rel="icon" type="image/svg+xml" href="/static/shared/favicon.svg" />
+  <link rel="stylesheet" href="/static/site/styles.css?v=20261222_s0010" />
+</head>
+<body>
+  <!-- Fixed WebGL Molten Liquid Gold + Organic Living Spiderweb Background -->
+  <canvas id="gold-gl-canvas" aria-hidden="true"></canvas>
+  <canvas id="hero-canvas" aria-hidden="true"></canvas>
+  <div id="ambient-halo" class="ambient-halo" aria-hidden="true"></div>
+
+  <!-- Minimal Transparent Floating Topbar -->
+  <header id="topbar" class="topbar">
+    <button id="btn-brand" class="brand" type="button" aria-label="Back to overview">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">GRAPHRAG</span>
+    </button>
+    <span id="topbar-mode-badge" class="topbar-mode-badge hidden-block" data-i18n="topbar_local_badge">Local · Zero-Code-Upload</span>
+    <div class="topbar-drag-spacer" data-tauri-drag-region></div>
+
+    <nav id="landing-nav" class="nav-links" aria-label="Primary navigation">
+      <a class="nav-link" href="#features" data-i18n="nav_features">Возможности</a>
+      <a class="nav-link" href="#security" data-i18n="nav_security">Безопасность</a>
+      <a class="nav-link" href="#pricing" data-i18n="nav_pricing">Тарифы</a>
+    </nav>
+
+    <div class="topbar-right">
+      <div id="lang-switcher" class="lang-menu-wrap">
+        <button id="btn-lang-menu" class="pill-btn" type="button" aria-haspopup="true" aria-expanded="false">RU ▾</button>
+        <div id="lang-dropdown" class="lang-dropdown hidden-block" role="menu">
+          <button type="button" class="lang-btn active" data-lang="ru">RU</button>
+          <button type="button" class="lang-btn" data-lang="uk">UK</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+      </div>
+      <button id="btn-support-fab" class="pill-btn support-top-btn" type="button" aria-label="Открыть AI-поддержку">
+        <span class="support-fab-dot" aria-hidden="true"></span>
+        <span data-i18n="support_fab">AI Поддержка</span>
+      </button>
+      <button id="btn-theme" class="pill-btn" type="button" aria-label="Toggle theme">☾</button>
+      <button id="btn-topbar-settings" class="pill-btn" type="button" title="Settings (Ctrl+,)" aria-label="Settings" onmousedown="event.stopPropagation()">⚙</button>
+      <button id="btn-auth" class="pill-btn" type="button" aria-label="Account and plans" data-i18n="btn_login">
+        Войти
+      </button>
+      <button id="btn-toggle-workspace" class="pill-btn pill-gold" type="button" data-i18n="btn_workspace">
+        Открыть граф ↗
+      </button>
+      <div id="desktop-win-controls" class="desktop-win-controls hidden-block" aria-label="Window controls">
+        <button id="btn-win-min" class="win-ctrl-btn" type="button" title="Minimize" aria-label="Minimize" onmousedown="event.stopPropagation()">
+          <svg width="11" height="11" viewBox="0 0 11 11" fill="none" stroke="currentColor" stroke-width="1.25"><line x1="1" y1="5.5" x2="10" y2="5.5"/></svg>
+        </button>
+        <button id="btn-win-max" class="win-ctrl-btn" type="button" title="Maximize" aria-label="Maximize" onmousedown="event.stopPropagation()">
+          <svg id="icon-win-max" width="11" height="11" viewBox="0 0 11 11" fill="none" stroke="currentColor" stroke-width="1.25"><rect x="1.5" y="1.5" width="8" height="8" rx="1"/></svg>
+          <svg id="icon-win-restore" class="hidden-block" width="11" height="11" viewBox="0 0 11 11" fill="none" stroke="currentColor" stroke-width="1.25"><rect x="1.5" y="3" width="6.5" height="6.5" rx="0.8"/><path d="M3.5 3V2a.8.8 0 0 1 .8-.8h5a.8.8 0 0 1 .8.8v5a.8.8 0 0 1-.8.8H8"/></svg>
+        </button>
+        <button id="btn-win-close" class="win-ctrl-btn win-ctrl-close" type="button" title="Close" aria-label="Close" onmousedown="event.stopPropagation()">
+          <svg width="11" height="11" viewBox="0 0 11 11" fill="none" stroke="currentColor" stroke-width="1.25"><line x1="2" y1="2" x2="9" y2="9"/><line x1="9" y1="2" x2="2" y2="9"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- CINEMATIC SCROLLABLE LANDING (Frameless, zero cards) -->
+  <main id="landing-story" class="landing-story">
+    <!-- Hero Section: 2-Column DevTool Layout (Fits 1280x720 Above the Fold) -->
+    <section class="chapter-hero">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <h1 class="hero-headline">
+            <span data-i18n="hero_h1_pre">Граф кода для </span><span data-i18n="hero_h1_accent">AI-агентов</span><span data-i18n="hero_h1_post"> и аудита безопасности</span>
+          </h1>
+          <p class="hero-lead" data-i18n="hero_lead">
+            Живой граф зависимостей (Python, TS/JS, Go, Rust, Java), аудит безопасности, MCP-сервер для IDE и экспорт контекста для ChatGPT/Claude без шума.
+          </p>
+          <div class="hero-cta-row">
+            <button id="btn-hero-workspace" class="pill-btn pill-gold pill-lg" type="button" data-i18n="hero_cta">
+              Открыть интерактивный граф ↗
+            </button>
+            <a class="pill-btn" href="#features" data-i18n="hero_how">Как это работает ↓</a>
+          </div>
+          <p class="hero-trust-line" data-i18n="hero_trust">
+            Бесплатно локально · Без аккаунта · Код не покидает ваш ПК
+          </p>
+          <form id="hero-github-form" class="hero-quick-bar" aria-label="Quick GitHub Repository Analyzer">
+            <input
+              id="inp-hero-github"
+              class="hero-quick-input"
+              type="url"
+              placeholder="Вставьте ссылку GitHub (https://github.com/owner/repo)..."
+              autocomplete="off"
+            />
+            <button id="btn-hero-analyze" class="pill-btn" type="submit" data-i18n="hero_analyze">Анализировать →</button>
+          </form>
+          <div id="hero-github-error" class="status-line error-line hidden-block"></div>
+        </div>
+
+        <!-- Visual Product Architecture Preview (Human-Readable, Zero CLI Wall) -->
+        <!-- 3D Gold Nugget & Living Spiderweb occupy the open right canvas -->
+      </div>
+    </section>
+
+    <!-- Compatibility Strip (Agents, IDEs & Languages) -->
+    <section class="compat-strip reveal" aria-label="Совместимость">
+      <div class="compat-group">
+        <span class="compat-label" data-i18n="compat_agents">MCP-агенты и IDE:</span>
+        <span class="compat-pill">Cursor</span>
+        <span class="compat-pill">Claude Code</span>
+        <span class="compat-pill">Antigravity</span>
+        <span class="compat-pill">Windsurf</span>
+        <span class="compat-pill">VS Code</span>
+      </div>
+      <div class="compat-group">
+        <span class="compat-label" data-i18n="compat_langs">Языки AST:</span>
+        <span class="compat-pill">Python</span>
+        <span class="compat-pill">TS / JS</span>
+        <span class="compat-pill">Go</span>
+        <span class="compat-pill">Rust</span>
+        <span class="compat-pill">Java</span>
+        <span class="compat-pill">C# / C++</span>
+      </div>
+    </section>
+
+    <!-- Features & Architecture Thesis (No AI-slop numbered badges) -->
+    <section id="features" class="chapter">
+      <div id="thesis" class="thesis-grid reveal">
+        <div>
+          <p class="chapter-caption" data-i18n="ch1_caption">
+            Почему векторный поиск по плоским чанкам теряет связи между модулями.
+          </p>
+        </div>
+        <h2 class="thesis-statement">
+          <span data-i18n="ch1_stmt_1">Обычный RAG режет код на слепые фрагменты. </span>
+          <span class="muted" data-i18n="ch1_stmt_2">GraphRAG восстанавливает живую топологию вызовов, наследования и структурную важность каждого узла.</span>
+        </h2>
+      </div>
+    </section>
+
+    <!-- Core Capabilities Grid -->
+    <section id="architecture" class="chapter">
+      <div class="story-split">
+        <div class="story-sticky reveal">
+          <h3 id="sticky-title" class="story-sticky-title" data-i18n="s1_title">AST &amp; Скелеты классов</h3>
+          <p id="sticky-desc" class="story-sticky-desc" data-i18n="s1_desc">
+            Чистое извлечение структуры без дублирования тел методов.
+          </p>
+        </div>
+
+        <div class="story-steps">
+          <article class="story-step reveal" data-step="01" data-title-key="s1_title" data-desc-key="s1_desc">
+            <h3 class="step-heading" data-i18n="s1_head">Скелеты классов вместо дублирования кода</h3>
+            <p class="step-body" data-i18n="s1_body">
+              Узел класса хранит заголовок, наследование, docstring и сигнатуры методов, а полные тела живут в узлах методов. Контекст перестаёт дублироваться и сжимается кратно сильнее.
+            </p>
+          </article>
+
+          <article class="story-step reveal" data-step="02" data-title-key="s2_title" data-desc-key="s2_desc">
+            <h3 class="step-heading" data-i18n="s2_head">Граф вызовов без ложного шума</h3>
+            <p class="step-body" data-i18n="s2_body">
+              Трёхуровневый резолвер отличает self.close() от одноимённых методов чужих классов и отслеживает цепочки наследования. На реальном httpx это убрало 56% ложных рёбер.
+            </p>
+          </article>
+
+          <article class="story-step reveal" data-step="03" data-title-key="s3_title" data-desc-key="s3_desc">
+            <h3 class="step-heading" data-i18n="s3_head">Топологическая фильтрация за миллисекунды</h3>
+            <p class="step-body" data-i18n="s3_body">
+              Векторы хранятся в SQLite + NumPy (float32). Поиск находит стартовые узлы матричным умножением, разворачивает k-hop окрестность и ранжирует её с учётом PageRank.
+            </p>
+          </article>
+
+          <article class="story-step reveal" data-step="04" data-title-key="s4_title" data-desc-key="s4_desc">
+            <h3 class="step-heading" data-i18n="s4_head">Готов для AI-агентов и ваших моделей</h3>
+            <p class="step-body" data-i18n="s4_body">
+              Встроенный MCP-сервер отдаёт Cursor, Antigravity и Claude Code инструменты search_code_graph и get_impact. Поддерживаются Gemini, OpenAI (BYOK), Ollama и локальные модели.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Security & Zero-Code-Upload Section -->
+    <section id="security" class="chapter">
+      <h2 class="pricing-heading reveal-type" data-i18n="sec_heading">Безопасность и модель Zero-Code-Upload</h2>
+      <p class="hero-lead reveal-left" data-i18n="sec_lead">Ваш исходный код остаётся на вашей машине. Флаги --offline / --print-network-paths и маскирование секретов [REDACTED] работают локально.</p>
+      <div class="sec-open-grid">
+        <div class="frame-open-corners reveal-left">
+          <div class="pricing-tier" data-i18n="sec_card1_t">100% локальный AST-разбор</div>
+          <p class="hero-lead" style="margin:10px 0 0;" data-i18n="sec_card1_d">Tree-sitter парсит Python, TypeScript/JS, Go, Rust и Java прямо на вашем ПК. Никакой отправки исходников на сторонние серверы.</p>
+        </div>
+        <div class="frame-open-corners reveal">
+          <div class="pricing-tier" data-i18n="sec_card2_t">Secret Redaction перед экспортом</div>
+          <p class="hero-lead" style="margin:10px 0 0;" data-i18n="sec_card2_d">Ключи API, токены, .env и приватные строки автоматически редактируются до того, как контекст попадёт в LLM или буфер обмена.</p>
+        </div>
+        <div class="frame-open-corners reveal-right">
+          <div class="pricing-tier" data-i18n="sec_r3_k">Zero-Code-Upload &amp; Offline</div>
+          <p class="hero-lead" style="margin:10px 0 0;" data-i18n="sec_r3_v">Исходные файлы никогда не покидают ваш ПК. При BYOK уходят только сжатые сигнатуры с 0% наценки.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Honest Head-to-Head Benchmark Comparison -->
+    <section id="compare" class="chapter reveal">
+      <h2 class="pricing-heading reveal-type" data-i18n="cmp_heading">Честное сравнение с аналогами</h2>
+      <p class="hero-lead cmp-lead-box reveal-left" data-i18n="cmp_lead">Сравнение скорости, экономии токенов и возможностей анализа без отправки кода в облако.</p>
+      <div class="compare-table-wrap">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th data-i18n="cmp_col_metric">Критерий</th>
+              <th class="cmp-ours">GraphRAG</th>
+              <th>Graphify</th>
+              <th>GitNexus</th>
+              <th>Repomix</th>
+              <th>Obsidian Graph</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-i18n="cmp_r1_k">Скорость индексации</td>
+              <td class="cmp-ours" data-i18n="cmp_fast">Быстрая</td>
+              <td data-i18n="cmp_fast">Быстрая</td>
+              <td data-i18n="cmp_medium">Средняя</td>
+              <td data-i18n="cmp_medium">Средняя</td>
+              <td data-i18n="cmp_r1_obs">Только .md</td>
+            </tr>
+            <tr>
+              <td data-i18n="cmp_r2_k">Экономия токенов для LLM</td>
+              <td class="cmp-ours" data-i18n="cmp_r2_ours">До 15× меньше</td>
+              <td data-i18n="cmp_r2_gr">До 10× меньше</td>
+              <td data-i18n="cmp_r2_gn">По потокам</td>
+              <td data-i18n="cmp_r2_rep">Сжатие текста</td>
+              <td data-i18n="cmp_r2_obs">Нет кода</td>
+            </tr>
+            <tr>
+              <td data-i18n="cmp_r3_k">Граф связей и поиск по коду</td>
+              <td class="cmp-ours" data-i18n="cmp_yes">Да</td>
+              <td data-i18n="cmp_yes">Да</td>
+              <td data-i18n="cmp_part">Частично</td>
+              <td data-i18n="cmp_no_short">Нет</td>
+              <td data-i18n="cmp_no_short">Нет</td>
+            </tr>
+            <tr>
+              <td data-i18n="cmp_r4_k">Поиск на RU / UK / EN</td>
+              <td class="cmp-ours" data-i18n="cmp_yes">Да</td>
+              <td data-i18n="cmp_no_short">Нет</td>
+              <td data-i18n="cmp_no_short">Нет</td>
+              <td data-i18n="cmp_no_short">Нет</td>
+              <td data-i18n="cmp_no_short">Нет</td>
+            </tr>
+            <tr>
+              <td data-i18n="cmp_r5_k">Аудит кода и безопасности</td>
+              <td class="cmp-ours" data-i18n="cmp_yes">Да</td>
+              <td data-i18n="cmp_part">Частично</td>
+              <td data-i18n="cmp_part">Частично</td>
+              <td data-i18n="cmp_part">Только секреты</td>
+              <td data-i18n="cmp_no_short">Нет</td>
+            </tr>
+            <tr>
+              <td data-i18n="cmp_r6_k">Живой интерфейс «Простым языком / Код»</td>
+              <td class="cmp-ours" data-i18n="cmp_yes">Да</td>
+              <td data-i18n="cmp_static_html">Статичный HTML</td>
+              <td>CLI / MCP</td>
+              <td>CLI</td>
+              <td data-i18n="cmp_notes_only">Только заметки</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Transparent Pricing (Paddle Merchant of Record Ready) -->
+    <section id="pricing" class="chapter reveal">
+      <h2 class="pricing-heading reveal-type" data-i18n="pricing_h2">Прозрачные тарифы для разработчиков и команд</h2>
+      <div class="pricing-grid">
+        <div class="pricing-card frame-chamfer reveal-left">
+          <div class="pricing-tier">Free Local</div>
+          <div class="pricing-price">$0 <span data-i18n="price_mo">/ мес</span></div>
+          <div class="pricing-annual" data-i18n="price_free_sub">Локальное ядро навсегда</div>
+          <button type="button" class="ws-chip-btn btn-open-auth-cta" data-i18n="pricing_cta_free">Начать бесплатно</button>
+          <ul class="pricing-list pricing-list-check">
+            <li data-i18n="p_free_1">Безлимит локальных репозиториев</li>
+            <li data-i18n="p_free_2">MCP-сервер для IDE и агентов</li>
+            <li data-i18n="p_free_3">Свои ключи без наценки и офлайн</li>
+          </ul>
+        </div>
+        <div class="pricing-card pricing-featured frame-chamfer reveal">
+          <div class="pricing-tier">Solo Pro</div>
+          <div class="pricing-price">$15 <span data-i18n="price_mo">/ мес</span></div>
+          <div class="pricing-annual" data-i18n="price_solo_yr">или $144 в год</div>
+          <button type="button" class="pill-btn pill-gold btn-open-auth-cta" data-i18n="pricing_cta_pro">Выбрать Solo Pro</button>
+          <ul class="pricing-list pricing-list-check">
+            <li data-i18n="p_pro_1">Умное ревью изменений и рисков</li>
+            <li data-i18n="p_pro_2">Контроль бюджета и лимитов токенов</li>
+            <li data-i18n="p_pro_3">Облачный бэкап: 3 проекта, 100 МБ</li>
+          </ul>
+        </div>
+        <div class="pricing-card frame-chamfer reveal">
+          <div class="pricing-tier">Cloud &amp; Freelance</div>
+          <div class="pricing-price">$29 <span data-i18n="price_mo">/ мес</span></div>
+          <div class="pricing-annual" data-i18n="price_cloud_yr">или $276 в год</div>
+          <button type="button" class="ws-chip-btn ws-chip-gold btn-open-auth-cta" data-i18n="pricing_cta_life">Выбрать Cloud</button>
+          <ul class="pricing-list pricing-list-check">
+            <li data-i18n="p_life_1">Изолированные профили заказчиков</li>
+            <li data-i18n="p_life_2">Готовые HTML-отчёты по коммитам</li>
+            <li data-i18n="p_life_3">Облако: 15 проектов, 2 ГБ, GitHub</li>
+          </ul>
+        </div>
+        <div class="pricing-card frame-chamfer reveal-right">
+          <div class="pricing-tier">Small Team</div>
+          <div class="pricing-price">+$19 <span data-i18n="price_seat">/ место</span></div>
+          <div class="pricing-annual" data-i18n="price_team_sub">База $29, до 10 участников</div>
+          <button type="button" class="ws-chip-btn btn-open-auth-cta" data-i18n="pricing_cta_team">Для команды</button>
+          <ul class="pricing-list pricing-list-check">
+            <li data-i18n="p_team_1">Общая память решений команды</li>
+            <li data-i18n="p_team_2">Единый реестр контрактов и квот</li>
+            <li data-i18n="p_team_3">Синхронизация веток без кода</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Subscription Matrix Comparison Table -->
+      <div class="pricing-subhead-wrap">
+        <h3 class="pricing-subhead" data-i18n="plans_cmp_h3">Сравнение подписок</h3>
+      </div>
+      <div class="compare-table-wrap">
+        <table id="plans-compare-table" class="compare-table">
+          <thead>
+            <tr>
+              <th data-i18n="plans_cmp_col_feat">Возможность</th>
+              <th>Free Local</th>
+              <th class="cmp-ours">Solo Pro</th>
+              <th>Cloud &amp; Freelance</th>
+              <th>Small Team</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-i18n="plans_row_price">Цена в месяц</td>
+              <td>$0</td>
+              <td class="cmp-ours">$15</td>
+              <td>$29</td>
+              <td data-i18n="plans_val_price_team">$29 + $19/место</td>
+            </tr>
+            <tr>
+              <td data-i18n="plans_row_local_core">Локальный граф, MCP и свои ключи</td>
+              <td class="cmp-check">✓</td>
+              <td class="cmp-ours">✓</td>
+              <td class="cmp-check">✓</td>
+              <td class="cmp-check">✓</td>
+            </tr>
+            <tr>
+              <td data-i18n="plans_row_review">Умное ревью изменений и риски</td>
+              <td class="cmp-muted">—</td>
+              <td class="cmp-ours">✓</td>
+              <td class="cmp-check">✓</td>
+              <td class="cmp-check">✓</td>
+            </tr>
+            <tr>
+              <td data-i18n="plans_row_cloud">Облачная синхронизация</td>
+              <td class="cmp-muted">—</td>
+              <td class="cmp-ours" data-i18n="plans_val_3spaces">3 проекта</td>
+              <td data-i18n="plans_val_15spaces">15 проектов</td>
+              <td data-i18n="plans_val_15spaces">15 проектов</td>
+            </tr>
+            <tr>
+              <td data-i18n="plans_row_clients">Изоляция клиентов и HTML-отчёты</td>
+              <td class="cmp-muted">—</td>
+              <td class="cmp-muted">—</td>
+              <td class="cmp-check">✓</td>
+              <td class="cmp-check">✓</td>
+            </tr>
+            <tr>
+              <td data-i18n="plans_row_team_mem">Общая память и квоты команды</td>
+              <td class="cmp-muted">—</td>
+              <td class="cmp-muted">—</td>
+              <td class="cmp-muted">—</td>
+              <td class="cmp-check">✓</td>
+            </tr>
+            <tr class="plans-extra-row hidden-block">
+              <td data-i18n="plans_row_costcap">Лимиты бюджета по проектам</td>
+              <td class="cmp-muted">—</td>
+              <td class="cmp-ours">✓</td>
+              <td class="cmp-check">✓</td>
+              <td class="cmp-check">✓</td>
+            </tr>
+            <tr class="plans-extra-row hidden-block">
+              <td data-i18n="plans_row_contracts">Проверка контрактов API и дельта-ревью</td>
+              <td class="cmp-muted">—</td>
+              <td class="cmp-ours">✓</td>
+              <td class="cmp-check">✓</td>
+              <td class="cmp-check">✓</td>
+            </tr>
+            <tr class="plans-extra-row hidden-block">
+              <td data-i18n="plans_row_sandbox">Песочница для внешних репозиториев</td>
+              <td class="cmp-muted">—</td>
+              <td class="cmp-muted">—</td>
+              <td class="cmp-check">✓</td>
+              <td class="cmp-check">✓</td>
+            </tr>
+            <tr class="plans-extra-row hidden-block">
+              <td data-i18n="plans_row_integrations">Интеграции GitHub / Linear / Jira</td>
+              <td class="cmp-muted">—</td>
+              <td class="cmp-muted">—</td>
+              <td class="cmp-check">✓</td>
+              <td class="cmp-check">✓</td>
+            </tr>
+            <tr class="plans-extra-row hidden-block">
+              <td data-i18n="plans_row_branch_sync">Синхронизация веток без передачи кода</td>
+              <td class="cmp-muted">—</td>
+              <td class="cmp-muted">—</td>
+              <td class="cmp-muted">—</td>
+              <td class="cmp-check">✓</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="plans-table-toggle-wrap">
+        <button id="btn-toggle-plans-table" class="ws-chip-btn" type="button" data-i18n="plans_expand_btn">Показать все функции ▾</button>
+      </div>
+
+      <!-- Local App / CLI / IDE MCP Download Block -->
+      <div class="local-download-card frame-chamfer">
+        <div class="local-download-info">
+          <div class="pricing-tier" data-i18n="dl_eyebrow">ЛОКАЛЬНОЕ ПРИЛОЖЕНИЕ И IDE</div>
+          <h3 class="local-download-title" data-i18n="dl_title">Работайте на своём ПК и внутри IDE без отправки кода</h3>
+          <p class="local-download-desc" data-i18n="dl_desc">Установите CLI, локальный веб-интерфейс и MCP-сервер для Cursor, Claude Code, Antigravity и VS Code за 30 секунд.</p>
+          <div class="desktop-os-row">
+            <a class="pill-btn pill-gold desktop-os-btn" href="/api/desktop/download/windows" download>Windows (.exe)</a>
+            <a class="pill-btn desktop-os-btn" href="/api/desktop/download/macos" download>macOS (.dmg)</a>
+            <a class="pill-btn desktop-os-btn" href="/api/desktop/download/linux" download>Linux (.AppImage)</a>
+          </div>
+        </div>
+        <div class="local-download-cmds">
+          <div class="local-cmd-row">
+            <div class="local-cmd-head">
+              <span class="local-cmd-label" data-i18n="dl_cmd_1">1. Установка и запуск</span>
+              <button type="button" class="local-cmd-copy" data-copy="pip install -e . && graphrag serve . --port 8010" data-i18n="btn_copy">Копировать</button>
+            </div>
+            <code>pip install -e . &amp;&amp; graphrag serve . --port 8010</code>
+          </div>
+          <div class="local-cmd-row">
+            <div class="local-cmd-head">
+              <span class="local-cmd-label" data-i18n="dl_cmd_2">2. Подключение к IDE (MCP)</span>
+              <button type="button" class="local-cmd-copy" data-copy="graphrag install --ide cursor --ide claude-code" data-i18n="btn_copy">Копировать</button>
+            </div>
+            <code>graphrag install --ide cursor --ide claude-code</code>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter-closing reveal">
+      <p class="eyebrow" data-i18n="closing_eyebrow">ГОТОВЫ ИССЛЕДОВАТЬ ГРАФ?</p>
+      <h2 class="closing-headline reveal-type" data-i18n="closing_h2">Откройте живую карту вашего репозитория</h2>
+      <button id="btn-closing-workspace" class="pill-btn pill-gold pill-lg" type="button" data-i18n="closing_cta">Открыть рабочее пространство ↗</button>
+    </section>
+
+    <!-- Structured 4-Column DevTool Footer (No overlapping FAB) -->
+    <footer class="site-footer">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer-brand">GRAPHRAG</div>
+          <p class="footer-tagline" data-i18n="footer_tagline">Локальный граф зависимостей, аудит безопасности и MCP-сервер для AI-агентов.</p>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title" data-i18n="footer_col_product">Продукт</div>
+          <a href="#features" data-i18n="nav_features">Возможности</a>
+          <a href="#security" data-i18n="nav_security">Безопасность</a>
+          <a href="#pricing" data-i18n="nav_pricing">Тарифы</a>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title" data-i18n="footer_col_dev">Разработчикам</div>
+          <a href="/docs" data-i18n="nav_docs">API Docs</a>
+          <a href="/llms.txt">llms.txt</a>
+          <a href="#hero-github-form" data-i18n="footer_analyze">Анализ GitHub</a>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title" data-i18n="footer_col_legal">Поддержка и право</div>
+          <a href="mailto:support@graphrag.app">support@graphrag.app</a>
+          <a href="/terms">Terms of Service</a>
+          <a href="/privacy">Privacy Policy</a>
+          <a href="/refund">Refund Policy</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+  <!-- DESKTOP IDE ONBOARDING (Step 1: Auth, Step 2: Direct Project Hub) -->
+  <section id="desktop-welcome" class="desktop-welcome hidden-view" aria-label="GraphRAG IDE Welcome">
+    <!-- Step 1: Account / Sign In -->
+    <div id="welcome-step-auth" class="wlc-card wlc-auth-card">
+      <div class="wlc-brand-mark" aria-hidden="true"></div>
+      <h1 class="wlc-title">GRAPHRAG IDE</h1>
+      <p class="wlc-sub" data-i18n="wlc_auth_sub">Топологический граф кода, аудит безопасности и MCP-сервер для AI-агентов</p>
+      <div class="wlc-auth-actions">
+        <button id="btn-wlc-login" class="pill-btn pill-gold pill-lg" type="button" data-i18n="wlc_btn_login">Войти в аккаунт</button>
+        <button id="btn-wlc-register" class="pill-btn pill-lg" type="button" data-i18n="wlc_btn_register">Создать аккаунт</button>
+      </div>
+      <div class="wlc-divider"><span data-i18n="wlc_or">или</span></div>
+      <button id="btn-wlc-guest" class="wlc-ghost-btn" type="button" data-i18n="wlc_btn_local">Продолжить локально (Free Local)</button>
+    </div>
+
+    <!-- Step 2: Project Hub -->
+    <div id="welcome-step-projects" class="wlc-card wlc-projects-card hidden-block">
+      <div class="wlc-proj-head">
+        <div>
+          <h1 class="wlc-proj-title" data-i18n="wlc_proj_title">Открыть проект</h1>
+          <p class="wlc-proj-sub" data-i18n="wlc_auth_sub">Топологический граф кода, аудит безопасности и MCP-сервер для AI-агентов</p>
+        </div>
+        <div class="wlc-head-actions">
+          <button id="btn-wlc-return-ws" class="ws-chip-btn hidden-block" type="button" data-i18n="btn_back_to_ws">← Назад в проект</button>
+          <button id="btn-wlc-back-auth" class="link-btn" type="button" data-i18n="wlc_switch_acc">Сменить аккаунт</button>
+        </div>
+      </div>
+
+      <div class="wlc-proj-grid">
+        <div class="wlc-proj-col">
+          <div class="wlc-col-label" data-i18n="wlc_col_start">Начать</div>
+          <button id="btn-wlc-open-folder" class="wlc-action-tile wlc-action-primary" type="button">
+            <span class="wlc-tile-top">
+              <span class="wlc-tile-title" data-i18n="wlc_open_folder">Открыть папку проекта</span>
+              <kbd class="wlc-kbd">Ctrl+O</kbd>
+            </span>
+            <span class="wlc-tile-desc" data-i18n="wlc_open_folder_desc">Локальный репозиторий без загрузки кода в облако</span>
+          </button>
+
+          <div class="wlc-sec-row">
+            <button id="btn-wlc-open-github" class="wlc-action-tile" type="button">
+              <span class="wlc-tile-title" data-i18n="wlc_open_git">Клонировать Git</span>
+            </button>
+            <button id="btn-wlc-open-zip" class="wlc-action-tile" type="button">
+              <span class="wlc-tile-title" data-i18n="wlc_open_zip">Открыть ZIP</span>
+            </button>
+          </div>
+          <input id="wlc-zip-input" type="file" accept=".zip" class="hidden-block" />
+
+          <button id="btn-wlc-import-ctx" class="wlc-ghost-btn" type="button" data-i18n="wlc_import_ctx">
+            Импорт контекста (Obsidian / rules)
+          </button>
+
+          <div class="wlc-options-row">
+            <label class="wlc-check-label" title="После открытия проекта сразу откроется мастер подключения MCP для Cursor / Antigravity / VS Code">
+              <input id="chk-wlc-mcp" class="wlc-checkbox-gold" type="checkbox" />
+              <span data-i18n="wlc_mcp_check">Подключить MCP к IDE (после открытия)</span>
+            </label>
+          </div>
+          <div id="wlc-action-status" class="status-line hidden-block"></div>
+        </div>
+
+        <div class="wlc-proj-col">
+          <div class="wlc-col-label" data-i18n="wlc_col_recent">Недавние проекты</div>
+          <div id="wlc-recent-list" class="wlc-recent-list"></div>
+        </div>
+      </div>
+
+      <div class="wlc-footer-bar">
+        <span class="wlc-footer-note" data-i18n="wlc_local_footer">Local-only · Без аккаунта</span>
+        <button id="btn-wlc-network-paths" class="link-btn" type="button">Network paths</button>
+      </div>
+      <div id="wlc-network-info" class="wlc-network-info hidden-block">
+        Loopback only: <code>127.0.0.1</code> · Zero-Code-Upload (Free Local). Облачные запросы выполняются только при явном выборе BYOK-провайдера или облачной синхронизации.
+      </div>
+    </div>
+  </section>
+
+  <!-- FULLSCREEN WORKSPACE (Clean Canvas + Floating Spotlight + Collapsible Drawers) -->
+  <section id="workspace-shell" class="workspace-shell hidden-view" aria-label="Interactive Code Graph Workspace">
+    <canvas id="graph-canvas"></canvas>
+    <div id="graph-tooltip" class="graph-tooltip"></div>
+    <div id="diagram-stage" class="diagram-stage hidden-block" aria-label="Визуальные схемы логики">
+      <div class="diagram-pill">
+        <div class="ws-seg-group" role="group" aria-label="Тип схемы">
+          <button type="button" class="ws-seg-btn active" data-diagram-type="flowchart" data-i18n="diag_flowchart">Блок-схема</button>
+          <button type="button" class="ws-seg-btn" data-diagram-type="sequence" data-i18n="diag_sequence">Последовательность</button>
+          <button type="button" class="ws-seg-btn" data-diagram-type="architecture" data-i18n="diag_architecture">Архитектура</button>
+        </div>
+        <div id="diagram-dir-group" class="ws-seg-group" role="group" aria-label="Направление схемы">
+          <button type="button" class="ws-seg-btn active" data-diagram-dir="TD" title="Сверху вниз">↓</button>
+          <button type="button" class="ws-seg-btn" data-diagram-dir="BT" title="Снизу вверх">↑</button>
+          <button type="button" class="ws-seg-btn" data-diagram-dir="LR" title="Слева направо">→</button>
+          <button type="button" class="ws-seg-btn" data-diagram-dir="RL" title="Справа налево">←</button>
+        </div>
+        <div class="diagram-depth-wrap">
+          <button id="btn-diagram-depth" class="ws-chip-btn" type="button" title="Глубина и детализация схемы">
+            <span id="lbl-diagram-depth" data-i18n="diag_depth_1">Обзор</span> ▾
+          </button>
+          <div id="diagram-depth-popover" class="diagram-depth-popover hidden-block" role="menu" aria-label="Детализация схемы">
+            <button type="button" class="ws-seg-btn active" data-diag-depth="12" data-i18n="diag_depth_1">Обзор</button>
+            <button type="button" class="ws-seg-btn" data-diag-depth="25" data-i18n="diag_depth_2">Средне</button>
+            <button type="button" class="ws-seg-btn" data-diag-depth="50" data-i18n="diag_depth_3">Детально</button>
+            <button type="button" class="ws-seg-btn" data-diag-depth="110" data-i18n="diag_depth_4">Максимум</button>
+          </div>
+        </div>
+        <button id="btn-diagram-ai" class="ws-chip-btn" type="button" title="Улучшать подписи через AI (если подключён)">AI: OFF</button>
+        <div class="diagram-legend-wrap">
+          <button id="btn-diagram-legend" class="ws-chip-btn" type="button" data-i18n="btn_shapes">Фигуры ▾</button>
+          <div id="diagram-legend" class="diagram-legend-popover hidden-block" role="dialog" aria-label="Легенда фигур">
+            <div class="diag-leg-item"><span class="diag-shape shape-oval"></span> <span data-i18n="shape_oval">Вход / Выход</span></div>
+            <div class="diag-leg-item"><span class="diag-shape shape-diamond"></span> <span data-i18n="shape_diamond">Условие / Проверка</span></div>
+            <div class="diag-leg-item"><span class="diag-shape shape-rect"></span> <span data-i18n="shape_rect">Процесс / Логика</span></div>
+            <div class="diag-leg-item"><span class="diag-shape shape-para"></span> <span data-i18n="shape_para">Ввод / API</span></div>
+            <div class="diag-leg-item"><span class="diag-shape shape-cyl"></span> <span data-i18n="shape_cyl">База данных</span></div>
+            <div class="diag-leg-item"><span class="diag-shape shape-sub"></span> <span data-i18n="shape_sub">Класс / Модуль</span></div>
+          </div>
+        </div>
+      </div>
+      <div id="diagram-viewport" class="diagram-viewport">
+        <div id="diagram-canvas" class="diagram-canvas"></div>
+      </div>
+      <div id="diagram-meta" class="diagram-canvas-badge"></div>
+    </div>
+
+    <div class="ws-toolbar" role="toolbar" aria-label="Workspace controls">
+      <div class="ws-tb-group ws-tb-left">
+        <button id="btn-ws-switch-project" class="ws-chip-btn hidden-block" type="button" data-i18n="btn_switch_project">Проекты</button>
+        <select id="sel-project" class="ws-chip-select" aria-label="Active project"></select>
+        <button id="btn-open-project-modal" class="ws-chip-btn ws-chip-gold" type="button" data-i18n="btn_add_project">+ Проект</button>
+        <button id="ws-bridge-status" class="ws-bridge-pill" type="button" data-bridge="ready" title="Состояние локального индекса">
+          <span class="ws-bridge-dot" aria-hidden="true"></span>
+          <span id="ws-bridge-text">Local · Ready</span>
+        </button>
+        <div id="ws-bridge-popover" class="ws-bridge-popover hidden-block" role="dialog" aria-label="Состояние индекса">
+          <div id="ws-bridge-detail" class="status-line">Индекс актуален · Local</div>
+          <button id="btn-bridge-reindex" class="ws-chip-btn ws-chip-gold" type="button">Обновить изменённое ↻</button>
+        </div>
+        <span id="ws-branch-pill" class="ws-branch-pill hidden-block" title="Текущая ветка и коммит">@local</span>
+      </div>
+
+      <div class="ws-tb-group ws-tb-center">
+        <div id="layout-toggle-group" class="ws-seg-group" role="group" aria-label="Режим отображения">
+          <button id="btn-layout-graph" class="ws-seg-btn active" type="button" data-i18n="layout_graph">Граф</button>
+          <button id="btn-layout-tree" class="ws-seg-btn" type="button" data-i18n="layout_tree">Дерево</button>
+          <button id="btn-layout-schema" class="ws-seg-btn" type="button" data-i18n="layout_schema">Схемы</button>
+        </div>
+        <div id="label-toggle-group" class="ws-seg-group" role="group" aria-label="Язык подписей">
+          <button id="btn-label-human" class="ws-seg-btn active" type="button" data-i18n="label_human">Понятно</button>
+          <button id="btn-label-code" class="ws-seg-btn" type="button" data-i18n="label_code">Код</button>
+        </div>
+        <div class="ws-export-wrap">
+          <button id="btn-open-export" class="ws-chip-btn" type="button" data-i18n="btn_export" title="Экспорт графа и схем">Экспорт ▾</button>
+          <div id="ws-export-popover" class="ws-export-popover hidden-block" role="dialog" aria-label="Экспорт графа и схем">
+            <label class="field-label" data-i18n="exp_bg_lbl">Фон при скачивании</label>
+            <div class="preset-row" role="group" aria-label="Выбор фона">
+              <button type="button" class="detail-btn active" data-exp-bg="transparent" data-i18n="exp_bg_none">Без фона</button>
+              <button type="button" class="detail-btn" data-exp-bg="dark" data-i18n="exp_bg_dark">Чёрный</button>
+              <button type="button" class="detail-btn" data-exp-bg="light" data-i18n="exp_bg_light">Белый</button>
+            </div>
+            <div id="exp-section-graph" class="exp-section">
+              <label class="field-label">2D Граф</label>
+              <div class="preset-row">
+                <button id="btn-exp-graph-png" type="button" class="ws-chip-btn">.PNG</button>
+                <button id="btn-exp-graph-svg" type="button" class="ws-chip-btn">.SVG</button>
+                <button id="btn-exp-graph-json" type="button" class="ws-chip-btn">.JSON</button>
+              </div>
+            </div>
+            <div id="exp-section-diagram" class="exp-section hidden-block">
+              <label class="field-label">Схема логики</label>
+              <div class="preset-row">
+                <button id="btn-exp-diag-png" type="button" class="ws-chip-btn">.PNG</button>
+                <button id="btn-exp-diag-svg" type="button" class="ws-chip-btn">.SVG</button>
+                <button id="btn-exp-diag-mmd" type="button" class="ws-chip-btn">.MMD</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ws-view-opts-wrap">
+          <button id="btn-view-options" class="ws-chip-btn" type="button" data-i18n="btn_view_options">View Options ▾</button>
+          <div id="ws-view-options-popover" class="ws-view-opts-popover hidden-block" role="dialog" aria-label="Graph View Options">
+            <div class="vo-head">
+              <span class="vo-title" data-i18n="vo_title">View Options</span>
+              <button id="btn-view-options-reset" class="link-btn" type="button" data-i18n="util_reset">Reset</button>
+            </div>
+            <label class="field-label" for="sel-top-n" data-i18n="preset_detail_lbl">Node limit (Top-N)</label>
+            <div class="preset-row" role="group">
+              <button type="button" class="detail-btn" data-topn="60" data-i18n="detail_macro">Macro</button>
+              <button type="button" class="detail-btn active" data-topn="120" data-i18n="detail_mid">Balanced</button>
+              <button type="button" class="detail-btn" data-topn="0" data-i18n="detail_all">All</button>
+            </div>
+            <div class="topn-custom-row">
+              <input id="inp-custom-topn" class="field-input topn-custom-input" type="number" min="10" max="5000" step="10" value="120" placeholder="Напр. 150..." aria-label="Точное количество узлов" />
+              <button id="btn-apply-topn" class="ws-chip-btn" type="button">OK</button>
+            </div>
+            <div id="graph-cap-badge" class="status-line hidden-block"></div>
+            <select id="sel-top-n" class="field-select hidden-block">
+              <option value="60">60</option>
+              <option value="120" selected>120</option>
+              <option value="250">250</option>
+              <option value="0">All (0)</option>
+            </select>
+            <label class="field-label" for="inp-node-search" data-i18n="lbl_node_search">Quick filter</label>
+            <input id="inp-node-search" class="field-input" type="search" placeholder="..." />
+            <label class="field-label" for="sel-file-filter" data-i18n="lbl_file_filter">Single file</label>
+            <select id="sel-file-filter" class="field-select"><option value="">All files</option></select>
+            <div class="field-label" data-i18n="lbl_edges">Edges & Filters</div>
+            <label class="check-row"><input id="chk-calls" type="checkbox" checked /> <span data-i18n="edge_calls">Calls</span></label>
+            <label class="check-row"><input id="chk-inherits" type="checkbox" checked /> <span data-i18n="edge_inherits">Inherits</span></label>
+            <label class="check-row"><input id="chk-contains" type="checkbox" checked /> <span data-i18n="edge_contains">Contains</span></label>
+            <label class="check-row"><input id="chk-semantic-lod" type="checkbox" checked /> <span data-i18n="lbl_lod">Smart LOD zoom</span></label>
+            <label class="check-row"><input id="chk-hide-tests" type="checkbox" /> <span data-i18n="lbl_hide_tests">Hide tests</span></label>
+            <label class="check-row"><input id="chk-only-subgraph" type="checkbox" /> <span data-i18n="lbl_only_sub">Only subgraph</span></label>
+          </div>
+        </div>
+      </div>
+
+
+    </div>
+
+    <!-- VS Code Style Left Activity Bar -->
+    <nav class="ws-activity-bar" aria-label="Инструменты анализа">
+      <div class="ws-act-top">
+        <button id="btn-open-files" class="ws-act-btn" type="button" data-tip-i18n="files_title" title="Files & Provenance (Ctrl+B)" aria-label="Files & Provenance">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+        </button>
+        <button id="btn-open-brief" class="ws-act-btn" type="button" data-tip-i18n="tip_brief" title="Паспорт архитектуры" aria-label="Паспорт архитектуры">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+        </button>
+        <button id="btn-open-health" class="ws-act-btn" type="button" data-tip-i18n="tip_health" title="Аудит кода" aria-label="Аудит кода">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+        </button>
+        <button id="btn-open-mcp-modal" class="ws-act-btn" type="button" data-tip-i18n="tip_mcp" title="Подключить AI-агента (MCP)" aria-label="Подключить MCP">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8z"/></svg>
+        </button>
+        <button id="btn-toggle-settings" class="ws-act-btn" type="button" data-tip-i18n="tip_settings" title="Настройки" aria-label="Настройки">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </div>
+      <div class="ws-act-bottom">
+        <button id="btn-replay-tour" class="ws-act-btn" type="button" data-tip-i18n="tip_tour" title="Interface Guide" aria-label="Guide">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </button>
+      </div>
+    </nav>
+
+    <div class="ws-zoom-pill" aria-label="Масштаб графа">
+      <button id="btn-zoom-out" class="ws-util-btn" type="button" aria-label="Отдалить">−</button>
+      <span id="ws-lod-badge" class="ws-zoom-label" title="Нажмите, чтобы вместить граф">100% · Рабочий</span>
+      <button id="btn-zoom-in" class="ws-util-btn" type="button" aria-label="Приблизить">+</button>
+    </div>
+
+    <div class="ws-util-dock" aria-label="Действия с графом">
+      <button id="btn-fit-graph" class="ws-util-btn" type="button" data-i18n="util_fit">Вместить</button>
+      <button id="btn-clear-highlight" class="ws-util-btn" type="button" data-i18n="util_reset">Сбросить</button>
+    </div>
+
+    <div id="job-progress-banner" class="job-banner hidden-block" role="status" aria-live="polite">
+      <div class="job-banner-head">
+        <div class="job-banner-info">
+          <div class="job-banner-row">
+            <span id="job-banner-phase" class="job-banner-phase">Индексация...</span>
+            <span id="job-banner-pct" class="job-banner-pct">0%</span>
+          </div>
+          <div class="job-bar-track"><div id="job-bar-fill" class="job-bar-fill"></div></div>
+          <div id="job-banner-counts" class="job-banner-counts"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="ws-legend-popover" class="ws-legend-popover hidden-block">
+      <span class="legend-item"><span class="legend-dot" style="background:var(--node-class)"></span>Class</span>
+      <span class="legend-item"><span class="legend-dot" style="background:var(--node-method)"></span>Method</span>
+      <span class="legend-item"><span class="legend-dot" style="background:var(--node-function)"></span>Function</span>
+      <span class="legend-item"><span class="legend-dot" style="background:var(--node-seed)"></span>Seed</span>
+      <span class="legend-item"><span class="legend-dot" style="background:var(--node-selected)"></span>Selected</span>
+      <span class="legend-item"><span class="legend-dot" style="background:var(--node-candidate)"></span>1-hop</span>
+    </div>
+
+    <!-- Left Slide-Out Drawer: Repo Files & Epistemic Filters (Ctrl+B) -->
+    <aside id="drawer-files" class="drawer drawer-left drawer-docked closed" aria-label="Файлы репозитория">
+      <div class="drawer-header">
+        <h2 class="drawer-title" data-i18n="files_title">Файлы и достоверность</h2>
+        <div class="drawer-head-btns">
+          <button id="btn-wide-files" class="close-btn" type="button" title="Уменьшить / Расширить" aria-label="Toggle wide files">↔</button>
+          <button id="btn-expand-files" class="close-btn" type="button" title="На весь экран" aria-label="Fullscreen files">⤢</button>
+          <button id="btn-close-files" class="close-btn" type="button" title="Закрыть" aria-label="Close files drawer">×</button>
+        </div>
+      </div>
+      <div class="drawer-section">
+        <input id="inp-files-filter" class="field-input" type="search" data-i18n-placeholder="ph_files_filter" placeholder="Фильтр файлов или символов..." autocomplete="off" />
+        <div id="files-prov-filters" class="files-prov-row" role="group" aria-label="Теги достоверности">
+          <button type="button" class="ws-chip-btn active" data-prov="ALL" data-i18n="prov_all">Все</button>
+          <button type="button" class="ws-chip-btn" data-prov="EXTRACTED" data-i18n="prov_extracted">• Точные (AST)</button>
+          <button type="button" class="ws-chip-btn" data-prov="INFERRED" data-i18n="prov_inferred">○ Выведенные</button>
+          <button type="button" class="ws-chip-btn" data-prov="AMBIGUOUS" data-i18n="prov_ambiguous">▲ Спорные</button>
+          <button type="button" class="ws-chip-btn" data-prov="UNKNOWN" data-i18n="prov_unknown">◌ Неизвестно</button>
+        </div>
+        <div id="files-tree-list" class="files-tree-list"></div>
+      </div>
+      <div class="dock-resizer" data-resize-dock="files" title="Изменить ширину"></div>
+    </aside>
+
+    <aside id="drawer-left" class="drawer drawer-left closed hidden-block" aria-hidden="true">
+      <button id="btn-close-left" class="hidden-block" type="button" aria-label="Close settings">×</button>
+    </aside>
+
+    <!-- Right Collapsible Drawer: Human-First Inspector, Flow & Project Brief (Expandable & Fullscreen) -->
+    <aside id="drawer-right" class="drawer drawer-right closed" aria-label="Node inspector and results">
+      <div class="dock-resizer" data-resize-dock="right" title="Изменить ширину"></div>
+      <div class="drawer-header">
+        <div class="drawer-head-btns">
+          <button id="btn-back-right" class="close-btn hidden-block" type="button" title="Назад" aria-label="Back">←</button>
+          <h2 id="insp-title" class="drawer-title" data-i18n="insp_title">Инспектор</h2>
+        </div>
+        <div class="drawer-head-btns">
+          <button id="btn-brief-copy" class="btn-copy-borderless hidden-block" type="button" title="Копировать .md" aria-label="Копировать .md">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          </button>
+          <button id="btn-wide-right" class="close-btn" type="button" title="Уменьшить / Расширить" aria-label="Toggle wide inspector">↔</button>
+          <button id="btn-expand-right" class="close-btn" type="button" title="На весь экран" aria-label="Fullscreen inspector">⤢</button>
+          <button id="btn-close-right" class="close-btn" type="button" title="Закрыть" aria-label="Close inspector">×</button>
+        </div>
+      </div>
+
+      <div id="insp-brief-block" class="drawer-section hidden-block">
+        <div id="brief-stats" class="status-line"></div>
+        <div class="modal-actions brief-actions-row">
+          <button id="btn-brief-dl" class="ws-chip-btn ws-chip-gold" type="button" data-i18n="btn_brief_dl">.md</button>
+          <button id="btn-brief-mermaid" class="ws-chip-btn" type="button" data-i18n="btn_copy_mermaid">Mermaid</button>
+          <button id="btn-brief-llm-pack" class="ws-chip-btn ws-chip-gold" type="button" data-i18n="btn_llm_pack">LLM-пакет</button>
+        </div>
+        <span id="brief-copy-status" class="status-line hidden-block"></span>
+        <ul class="brief-export-list" data-i18n-list="brief_export">
+          <li data-i18n="brief_hint_md">.md — паспорт для чтения</li>
+          <li data-i18n="brief_hint_mmd">Mermaid — схема связей</li>
+          <li data-i18n="brief_hint_llm">LLM-пакет — сжатый контекст без секретов</li>
+        </ul>
+        <div id="brief-content" class="brief-content"></div>
+      </div>
+
+      <div id="insp-health-block" class="drawer-section hidden-block">
+        <div class="audit-score-bar">
+          <div id="health-score-line" class="status-line"></div>
+          <button id="btn-refresh-health" type="button" class="ws-chip-btn" title="Перепроверить аудит">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+            <span data-i18n="btn_refresh_audit">Обновить</span>
+          </button>
+        </div>
+        <div class="preset-row audit-tabs-row" role="tablist" aria-label="Audit sections">
+          <button type="button" class="color-mode-btn preset-btn active" data-audit-tab="overview" data-colormode="type" data-i18n="audit_tab_overview">Обзор</button>
+          <button type="button" class="color-mode-btn preset-btn" data-audit-tab="risk" data-colormode="risk" data-i18n="color_risk">Риск</button>
+          <button type="button" class="color-mode-btn preset-btn" data-audit-tab="hotspots" data-colormode="hotspots" data-i18n="color_hotspots">Hotspots</button>
+          <button type="button" class="color-mode-btn preset-btn" data-audit-tab="cycles" data-colormode="issues" data-i18n="audit_tab_cycles">Циклы</button>
+          <button type="button" class="color-mode-btn preset-btn" data-audit-tab="findings" data-colormode="issues" data-i18n="audit_tab_findings">Ошибки</button>
+        </div>
+        <div id="audit-color-legend" class="audit-color-legend hidden-block"></div>
+        <div id="health-content" class="brief-content"></div>
+      </div>
+
+      <div id="insp-node-block" class="drawer-section hidden-block">
+        <div id="insp-head-drift" class="insp-drift-warn hidden-block">
+          <span data-i18n="drift_warn">Файл изменён на диске (сдвиг HEAD).</span>
+          <button id="btn-drift-reindex" class="ws-chip-btn" type="button" data-i18n="btn_drift_reindex">Обновить ↻</button>
+        </div>
+        <div id="insp-human-card" class="human-card">
+          <div id="insp-human-title" class="human-title"></div>
+          <div id="insp-human-summary" class="human-summary"></div>
+          <div id="insp-meta" class="status-line insp-tech-meta"></div>
+        </div>
+        <div class="modal-actions">
+          <button id="btn-open-in-ide" class="ws-chip-btn ws-chip-gold" type="button" data-i18n="btn_open_in_ide">Открыть в IDE ↗</button>
+        </div>
+        <div id="insp-node-tabs" class="preset-row audit-tabs-row" role="tablist" aria-label="Inspector sections">
+          <button id="btn-toggle-code" class="preset-btn active" type="button" data-insp-tab="code" data-i18n="btn_show_code">Код</button>
+          <button id="btn-node-whatif" class="preset-btn" type="button" data-insp-tab="whatif" data-i18n="btn_whatif">Что сломается?</button>
+          <button id="btn-node-gen-tests" class="preset-btn" type="button" data-insp-tab="tests" data-i18n="btn_gen_tests">Тесты</button>
+          <button id="btn-insp-ai-tab" class="preset-btn" type="button" data-insp-tab="ai" data-i18n="insp_tab_ai">AI-контекст</button>
+        </div>
+        <div id="insp-extra-status" class="status-line hidden-block"></div>
+        <div id="insp-pane-code" class="insp-tab-pane">
+          <pre id="insp-code" class="code-block hidden-block"></pre>
+        </div>
+        <div id="insp-pane-whatif" class="insp-tab-pane hidden-block">
+          <div class="field-label" data-i18n="insp_callers">Кто вызывает этот блок (радиус влияния)</div>
+          <div id="insp-callers" class="node-list"></div>
+          <div class="field-label" data-i18n="insp_callees">Что вызывает этот блок (зависимости)</div>
+          <div id="insp-callees" class="node-list"></div>
+        </div>
+        <div id="insp-pane-tests" class="insp-tab-pane hidden-block">
+          <pre id="insp-tests-code" class="code-block hidden-block"></pre>
+        </div>
+        <div id="insp-pane-ai" class="insp-tab-pane hidden-block">
+          <pre id="insp-ai-pre" class="code-block"></pre>
+          <button id="btn-copy-insp-ai" class="ws-chip-btn ws-chip-gold" type="button" data-i18n="btn_copy_ai_ctx">Копировать AI-контекст</button>
+        </div>
+      </div>
+
+      <div id="insp-flow-block" class="drawer-section hidden-block">
+        <div id="flow-title" class="drawer-group-title">Сценарий работы</div>
+        <div class="setting-desc" data-i18n="flow_hint">Пошаговая бизнес-логика без технических имён файлов и классов.</div>
+        <div id="flow-steps-list" class="flow-timeline"></div>
+      </div>
+
+      <div id="insp-results-block" class="drawer-section hidden-block">
+        <div class="field-label" data-i18n="insp_selected">Отобранный подграф (клик — открыть)</div>
+        <div id="query-selected-list" class="node-list"></div>
+        <div id="query-answer-wrap" class="hidden-block">
+          <div class="field-label" data-i18n="insp_llm">Ответ ИИ</div>
+          <pre id="query-answer" class="code-block"></pre>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Floating Graph Focus Reset Pill -->
+    <div id="graph-focus-pill" class="graph-focus-pill hidden" role="status" aria-live="polite">
+      <span id="graph-focus-label"></span>
+      <button id="btn-reset-graph-focus" class="ws-chip-btn" type="button" data-i18n="graph_reset_focus">Показать весь граф (Esc)</button>
+    </div>
+
+    <!-- Bottom Floating Spotlight AI Search (Code / Plain-Language Flow) -->
+    <form id="spotlight-form" class="ws-spotlight">
+      <div id="spotlight-meta" class="spotlight-meta hidden-block"></div>
+      <div class="spotlight-bar">
+        <div class="spotlight-mode-seg" role="group" aria-label="Режим поиска">
+          <button id="btn-mode-code" class="spotlight-mode-btn active" type="button" data-i18n="mode_code">Код</button>
+          <button id="btn-mode-flow" class="spotlight-mode-btn" type="button" data-i18n="mode_flow">Сценарий</button>
+        </div>
+        <textarea
+          id="txt-query"
+          class="spotlight-input"
+          rows="1"
+          placeholder="Спросите про код... например: build_graph pagerank"
+          aria-label="Topological code query"
+        ></textarea>
+        <button id="btn-expand-query" class="ws-util-btn spotlight-expand-btn" type="button" title="Развернуть поле ввода (15 строк)">⤢</button>
+        <button id="btn-run-query" class="pill-btn pill-gold" type="submit" data-i18n="btn_find">Найти</button>
+      </div>
+    </form>
+
+    <!-- First-Visit Interactive Onboarding Tour -->
+    <div id="tour-ring" class="tour-ring hidden-block" aria-hidden="true"></div>
+    <aside id="tour-card" class="tour-card hidden-block" role="dialog" aria-label="Быстрый старт в Workspace">
+      <div class="tour-head">
+        <span id="tour-step-badge" class="tour-step-badge">ШАГ 1 ИЗ 5</span>
+        <button id="btn-tour-skip" class="tour-skip-btn" type="button">Пропустить</button>
+      </div>
+      <h3 id="tour-title" class="tour-title"></h3>
+      <p id="tour-body" class="tour-body"></p>
+      <div class="tour-actions">
+        <button id="btn-tour-prev" class="ws-chip-btn" type="button">← Назад</button>
+        <button id="btn-tour-next" class="pill-btn pill-gold" type="button">Далее →</button>
+      </div>
+    </aside>
+
+    <!-- Bottom Diagnostics Dock (Ctrl+J, hidden by default) -->
+    <section id="ws-bottom-dock" class="ws-bottom-dock hidden-block" aria-label="Диагностика индексации и MCP">
+      <div class="ws-bottom-head">
+        <span data-i18n="diag_title">ОЧЕРЕДЬ ИНДЕКСАЦИИ И ДИАГНОСТИКА MCP</span>
+        <div class="ws-bottom-actions">
+          <button id="btn-diag-clear" class="ws-chip-btn" type="button" data-i18n="btn_diag_clear">Очистить</button>
+          <button id="btn-diag-close" class="close-btn" type="button" aria-label="Close diagnostics">×</button>
+        </div>
+      </div>
+      <div id="ws-bottom-log" class="ws-bottom-log"></div>
+    </section>
+
+    <!-- Command Palette (Ctrl+K / Ctrl+P) -->
+    <div id="cmd-palette-modal" class="ws-modal hidden-block" role="dialog" aria-modal="true" aria-label="Палитра команд">
+      <div class="ws-modal-card cmd-palette-card">
+        <input id="inp-cmd-palette" class="field-input" type="text" data-i18n-placeholder="ph_cmd_palette" placeholder="Введите команду (>), символ или имя файла..." autocomplete="off" />
+        <div id="cmd-palette-results" class="cmd-palette-results"></div>
+      </div>
+    </div>
+
+    <!-- Modal: MCP Config Copy -->
+    <div id="mcp-modal" class="ws-modal hidden-block" role="dialog" aria-modal="true" aria-label="MCP конфигурация">
+      <div class="ws-modal-card">
+        <div class="drawer-header">
+          <h2 class="drawer-title" data-i18n="modal_mcp_title">MCP-конфиг для AI-агента</h2>
+          <button id="btn-close-mcp-modal" class="close-btn" type="button" aria-label="Close MCP modal">×</button>
+        </div>
+        <div class="modal-body">
+          <div class="field-hint" data-i18n="hint_mcp">
+            Выберите вашу IDE: можно подключить в 1 клик (локально) или скопировать готовый конфиг.
+          </div>
+          <div id="mcp-ide-tabs" class="mcp-ide-tabs" role="tablist" aria-label="IDE для MCP">
+            <button type="button" class="mcp-ide-tab active" data-ide="cursor" role="tab" aria-selected="true">Cursor</button>
+            <button type="button" class="mcp-ide-tab" data-ide="antigravity" role="tab" aria-selected="false">Antigravity</button>
+            <button type="button" class="mcp-ide-tab" data-ide="vscode" role="tab" aria-selected="false">VS Code</button>
+            <button type="button" class="mcp-ide-tab" data-ide="claude" role="tab" aria-selected="false">Claude Code</button>
+            <button type="button" class="mcp-ide-tab" data-ide="windsurf" role="tab" aria-selected="false">Windsurf</button>
+            <button type="button" class="mcp-ide-tab" data-ide="zed" role="tab" aria-selected="false">Zed</button>
+          </div>
+          <div id="mcp-path-hint" class="mcp-path-hint">.cursor/mcp.json</div>
+          <pre id="mcp-config-pre" class="code-block mcp-pre"></pre>
+          <div id="mcp-verify-steps" class="mcp-verify-steps hidden-block"></div>
+          <div class="modal-actions">
+            <button id="btn-install-mcp" class="pill-btn pill-gold" type="button" data-i18n="btn_install_mcp">Подключить в 1 клик</button>
+            <button id="btn-verify-mcp" class="pill-btn" type="button" data-i18n="btn_verify_mcp">Проверить связь</button>
+            <button id="btn-copy-mcp" class="pill-btn" type="button" data-i18n="btn_copy_json">Копировать JSON</button>
+            <span id="mcp-copy-status" class="status-line hidden-block"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal: Connect Project (+ Проект) (Global: Onboarding + Workspace) -->
+  <div id="project-modal" class="ws-modal ws-modal-global hidden-block" role="dialog" aria-modal="true" aria-label="Подключить проект">
+    <div class="ws-modal-card">
+      <div class="drawer-header">
+        <h2 class="drawer-title" data-i18n="modal_project_title">Подключить репозиторий</h2>
+        <button id="btn-close-project-modal" class="close-btn" type="button" aria-label="Close modal">×</button>
+      </div>
+
+      <div class="modal-tabs" role="tablist">
+        <button type="button" class="modal-tab active" data-tab="github" data-i18n="tab_github">GitHub / Git URL</button>
+        <button type="button" class="modal-tab" data-tab="local" data-i18n="tab_local">Локальная папка</button>
+        <button type="button" class="modal-tab" data-tab="zip" data-i18n="tab_zip">ZIP-архив</button>
+      </div>
+
+      <form id="form-add-project" class="modal-body">
+        <div id="tab-panel-github" class="tab-panel">
+          <label class="field-label" for="inp-git-url" data-i18n="lbl_git_url">HTTPS ссылка на репозиторий</label>
+          <input id="inp-git-url" class="field-input" type="url" placeholder="https://github.com/encode/httpx" />
+          <div class="field-hint" data-i18n="hint_git_url">Только публичные HTTPS-репозитории (shallow clone --depth 1).</div>
+        </div>
+
+        <div id="tab-panel-local" class="tab-panel hidden-block">
+          <label class="field-label" for="inp-local-path" data-i18n="lbl_local_path">Папка проекта на компьютере</label>
+          <div class="path-picker-row">
+            <input id="inp-local-path" class="field-input" type="text" placeholder="C:\Projects\my_service" />
+            <button id="btn-browse-folder" class="ws-chip-btn ws-chip-gold" type="button" data-i18n="btn_browse">Обзор...</button>
+          </div>
+          <label class="check-row">
+            <input id="chk-local-watch" type="checkbox" checked /> <span data-i18n="lbl_local_watch">Включить авто-слежение за изменениями .py</span>
+          </label>
+        </div>
+
+        <div id="tab-panel-zip" class="tab-panel hidden-block">
+          <label class="field-label" for="inp-zip-file" data-i18n="lbl_zip_file">Выберите ZIP-архив проекта (до 50 МБ)</label>
+          <input id="inp-zip-file" class="field-input" type="file" accept=".zip" />
+          <div class="field-hint" data-i18n="hint_zip_file">Защита от Zip Slip и переполнения архива включена.</div>
+        </div>
+
+        <label class="field-label" for="inp-project-name" data-i18n="lbl_proj_name">Название проекта (опционально)</label>
+        <input id="inp-project-name" class="field-input" type="text" placeholder="..." />
+
+        <label class="field-label" for="sel-parse-mode" data-i18n="lbl_parse_mode">Что анализировать</label>
+        <select id="sel-parse-mode" class="field-select">
+          <option value="auto" data-i18n="pm_auto">Авто: Код (Py/JS/TS/Java/C#/C++/Go/Rust/PHP/SQL) + Документы (MD/TXT/DOCX/PDF)</option>
+          <option value="code" data-i18n="pm_code">Только код и SQL-схемы</option>
+          <option value="docs" data-i18n="pm_docs">Только документы и тексты (MD / TXT / DOCX / PDF)</option>
+        </select>
+
+        <div id="project-modal-error" class="status-line error-line hidden-block"></div>
+
+        <button id="btn-submit-project" class="pill-btn pill-gold" type="submit" data-i18n="btn_connect_index">
+          Подключить и проиндексировать
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Account, Login/Register & Billing Plans (Global: Landing + Workspace) -->
+  <div id="auth-modal" class="ws-modal ws-modal-global hidden-block" role="dialog" aria-modal="true" aria-label="Аккаунт и тарифы">
+    <div class="ws-modal-card">
+      <div class="drawer-header">
+        <h2 id="auth-modal-title" class="drawer-title" data-i18n="modal_auth_title">Профиль аккаунта</h2>
+        <button id="btn-close-auth-modal" class="close-btn" type="button" aria-label="Close account modal">×</button>
+      </div>
+
+      <!-- Guest View: Login / Register -->
+      <div id="auth-guest-view">
+        <div class="modal-tabs" role="tablist">
+          <button type="button" class="auth-tab modal-tab active" data-auth-tab="login" data-i18n="tab_login">Вход</button>
+          <button type="button" class="auth-tab modal-tab" data-auth-tab="register" data-i18n="tab_register">Регистрация</button>
+        </div>
+
+        <form id="form-auth" class="modal-body">
+          <div id="auth-name-wrap" class="tab-panel hidden-block">
+            <label class="field-label" for="inp-auth-name" data-i18n="lbl_auth_name">Имя (от 2 до 60 символов)</label>
+            <input id="inp-auth-name" class="field-input" type="text" placeholder="Брюс Уэйн" data-i18n-placeholder="ph_auth_name" autocomplete="name" />
+          </div>
+
+          <label class="field-label" for="inp-auth-email">Email</label>
+          <input id="inp-auth-email" class="field-input" type="email" placeholder="you@company.com" autocomplete="username" required />
+          <div id="auth-email-hint" class="field-hint error-line hidden-block"></div>
+
+          <div class="auth-pass-head">
+            <label class="field-label" for="inp-auth-password" data-i18n="lbl_auth_pass">Пароль</label>
+            <button id="btn-forgot-password" class="link-btn" type="button" data-i18n="btn_forgot_pw">Забыли пароль?</button>
+          </div>
+          <div class="pw-input-wrap">
+            <input id="inp-auth-password" class="field-input" type="password" placeholder="••••••••" autocomplete="current-password" required />
+            <button type="button" class="pw-eye-btn" data-toggle-pw="inp-auth-password" aria-label="Показать пароль">👁</button>
+          </div>
+
+          <div id="auth-confirm-wrap" class="tab-panel hidden-block">
+            <label class="field-label" for="inp-auth-password-confirm" data-i18n="lbl_auth_pass_confirm">Повторите пароль</label>
+            <div class="pw-input-wrap">
+              <input id="inp-auth-password-confirm" class="field-input" type="password" placeholder="••••••••" autocomplete="new-password" />
+              <button type="button" class="pw-eye-btn" data-toggle-pw="inp-auth-password-confirm" aria-label="Показать пароль">👁</button>
+            </div>
+          </div>
+
+          <div id="pw-strength-wrap" class="pw-strength-wrap hidden-block">
+            <div class="pw-strength-track"><div id="pw-strength-bar" class="pw-strength-bar"></div></div>
+            <div id="pw-strength-label" class="field-hint">Минимум 8 символов (буквы + цифры)</div>
+            <ul id="pw-checklist" class="pw-checklist">
+              <li data-check="len" data-i18n="pw_chk_len">Минимум 8 символов</li>
+              <li data-check="mix" data-i18n="pw_chk_mix">Буквы и цифры</li>
+              <li data-check="email" data-i18n="pw_chk_email">Не совпадает с email</li>
+              <li data-check="match" data-i18n="pw_chk_match">Пароли совпадают</li>
+            </ul>
+          </div>
+
+          <label id="auth-terms-wrap" class="terms-check-row hidden-block">
+            <input id="chk-auth-terms" type="checkbox" />
+            <span>
+              <span data-i18n="terms_agree_pre">Я принимаю</span>
+              <a href="/terms" target="_blank" rel="noopener" data-i18n="terms_link">Условия использования</a>
+              <span data-i18n="terms_and">и</span>
+              <a href="/privacy" target="_blank" rel="noopener" data-i18n="privacy_link">Политику конфиденциальности</a>
+            </span>
+          </label>
+
+          <div id="auth-error" class="status-line error-line hidden-block"></div>
+
+          <button id="btn-auth-submit" class="pill-btn pill-gold" type="submit" data-i18n="tab_login">Войти</button>
+          <button id="btn-auth-continue-local" class="wlc-ghost-btn" type="button" data-i18n="wlc_btn_local">Продолжить локально</button>
+        </form>
+
+        <div id="auth-forgot-view" class="modal-body hidden-block">
+          <div class="auth-pass-head">
+            <span class="field-label" data-i18n="forgot_title">Сброс пароля</span>
+            <button id="btn-back-to-login" class="link-btn" type="button" data-i18n="btn_back_login">← Назад ко входу</button>
+          </div>
+          <label class="field-label" for="inp-forgot-email">Email</label>
+          <div class="path-picker-row">
+            <input id="inp-forgot-email" class="field-input" type="email" placeholder="you@company.com" />
+            <button id="btn-send-reset-code" class="ws-chip-btn ws-chip-gold" type="button" data-i18n="btn_send_code">Отправить код</button>
+          </div>
+          <div id="forgot-step-2" class="hidden-block">
+            <label class="field-label" for="inp-reset-code" data-i18n="lbl_reset_code">6-значный код из письма</label>
+            <input id="inp-reset-code" class="field-input" type="text" inputmode="numeric" maxlength="6" placeholder="123456" />
+            <label class="field-label" for="inp-reset-new-pw" data-i18n="lbl_new_pw">Новый пароль</label>
+            <div class="pw-input-wrap">
+              <input id="inp-reset-new-pw" class="field-input" type="password" placeholder="••••••••" autocomplete="new-password" />
+              <button type="button" class="pw-eye-btn" data-toggle-pw="inp-reset-new-pw" aria-label="Показать пароль">👁</button>
+            </div>
+            <label class="field-label" for="inp-reset-new-pw2" data-i18n="lbl_auth_pass_confirm">Повторите пароль</label>
+            <div class="pw-input-wrap">
+              <input id="inp-reset-new-pw2" class="field-input" type="password" placeholder="••••••••" autocomplete="new-password" />
+              <button type="button" class="pw-eye-btn" data-toggle-pw="inp-reset-new-pw2" aria-label="Показать пароль">👁</button>
+            </div>
+            <button id="btn-confirm-reset" class="pill-btn pill-gold" type="button" style="margin-top:10px;" data-i18n="btn_save_new_pw">Сохранить новый пароль</button>
+          </div>
+          <div id="forgot-status" class="status-line hidden-block"></div>
+        </div>
+
+        <div id="auth-oauth-section">
+          <div class="oauth-divider"><span data-i18n="oauth_or">или через сервис</span></div>
+          <div class="oauth-row">
+            <button id="btn-oauth-github" class="ws-chip-btn oauth-btn" type="button">GitHub</button>
+            <button id="btn-oauth-google" class="ws-chip-btn oauth-btn" type="button">Google</button>
+          </div>
+          <div id="oauth-terms-note" class="field-hint oauth-terms-note" data-i18n="oauth_terms_note">Продолжая через GitHub или Google, вы принимаете Условия использования и Политику конфиденциальности.</div>
+          <div id="oauth-hint" class="field-hint oauth-hint hidden-block"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Compact Non-Modal Account Popover (from #btn-auth) -->
+  <div id="auth-popover" class="auth-popover hidden-block" role="menu" aria-label="Меню аккаунта">
+    <div class="auth-popover-head">
+      <div id="popover-name" class="auth-popover-name"></div>
+      <div id="popover-email" class="auth-popover-email"></div>
+      <div class="auth-popover-badges">
+        <span id="popover-contour" class="fact-badge">Local · Zero-Code-Upload</span>
+        <span id="popover-plan" class="fact-badge fact-badge-gold">FREE</span>
+      </div>
+    </div>
+    <div class="auth-popover-actions">
+      <button id="btn-popover-settings" class="popover-item-btn" type="button" data-i18n="pop_settings">Настройки аккаунта</button>
+      <button id="btn-popover-billing" class="popover-item-btn" type="button" data-i18n="pop_change_plan">Сменить тариф</button>
+      <button id="btn-popover-logout" class="popover-item-btn popover-item-danger" type="button" data-i18n="btn_logout">Выйти</button>
+    </div>
+  </div>
+
+  <!-- Fullscreen Flat Settings Shell (/settings/profile) -->
+  <section id="settings-profile-shell" class="settings-shell hidden-block" aria-label="Настройки аккаунта">
+    <header class="settings-header">
+      <div class="settings-header-left">
+        <button id="btn-settings-back" class="ws-chip-btn" type="button" data-i18n="settings_back">← Назад</button>
+        <h1 class="settings-header-title" data-i18n="settings_title">Настройки аккаунта</h1>
+      </div>
+      <div class="settings-header-right">
+        <span id="settings-contour-badge" class="fact-badge">Local · Zero-Code-Upload</span>
+        <button id="btn-settings-theme" class="ws-chip-btn" type="button" aria-label="Toggle theme">☾</button>
+      </div>
+    </header>
+
+    <div class="settings-layout">
+      <nav class="settings-sidebar" aria-label="Settings sections">
+        <button type="button" class="settings-nav-btn active" data-sec="profile" data-i18n="sec_nav_profile">Profile & Account</button>
+        <button type="button" class="settings-nav-btn" data-sec="billing_data" data-i18n="sec_nav_billing_data">Plan & Billing</button>
+        <button type="button" class="settings-nav-btn" data-sec="tokens" data-i18n="sec_nav_tokens">AI & Models (BYOK)</button>
+        <button type="button" class="settings-nav-btn" data-sec="ide" data-i18n="sec_nav_ide">IDE Integration</button>
+        <button type="button" class="settings-nav-btn" data-sec="general" data-i18n="sec_nav_general">General & Appearance</button>
+        <button type="button" class="settings-nav-btn" data-sec="privacy" data-i18n="sec_nav_privacy">Privacy & Security</button>
+        <button type="button" class="settings-nav-btn" data-sec="security" data-i18n="sec_nav_security">Sessions</button>
+        <button type="button" class="settings-nav-btn" data-sec="spaces" data-i18n="sec_nav_spaces">Spaces & Clients</button>
+      </nav>
+
+      <div class="settings-main">
+        <!-- Section 1: Profile & Auth Methods -->
+        <div class="settings-panel" data-panel="profile">
+          <div id="settings-guest-banner" class="settings-block hidden-block">
+            <div class="settings-row-between">
+              <span data-i18n="wlc_local_footer">Local-only · No account required</span>
+              <button id="btn-settings-signin" class="ws-chip-btn ws-chip-gold" type="button" data-i18n="btn_login">Sign in</button>
+            </div>
+          </div>
+          <h2 class="settings-h2" data-i18n="sec_nav_profile">Профиль</h2>
+          <p class="settings-sub" data-i18n="sec_sub_profile">Отображаемое имя, подтверждение email и привязанные способы входа.</p>
+
+          <div class="settings-block">
+            <label class="field-label" for="inp-profile-name" data-i18n="profile_edit_name_lbl">Имя в профиле</label>
+            <div class="path-picker-row">
+              <input id="inp-profile-name" class="field-input" type="text" placeholder="Брюс Уэйн" data-i18n-placeholder="ph_auth_name" />
+              <button id="btn-save-profile-name" class="ws-chip-btn ws-chip-gold" type="button" data-i18n="btn_save">Сохранить</button>
+            </div>
+            <div id="profile-name-status" class="status-line hidden-block"></div>
+          </div>
+
+          <div class="settings-block">
+            <div class="settings-row-between">
+              <div>
+                <div class="field-label">Email</div>
+                <div id="settings-profile-email" class="settings-val-mono"></div>
+              </div>
+              <span id="settings-email-verified-badge" class="fact-badge"></span>
+            </div>
+            <div id="verify-email-box" class="verify-email-box hidden-block" style="margin-top:12px;">
+              <div class="field-label" data-i18n="verify_title">Подтверждение Email (6-значный код)</div>
+              <div class="path-picker-row">
+                <input id="inp-verify-code" class="field-input" type="text" inputmode="numeric" maxlength="6" placeholder="123456" />
+                <button id="btn-verify-code" class="ws-chip-btn ws-chip-gold" type="button" data-i18n="verify_btn">Подтвердить</button>
+                <button id="btn-resend-code" class="ws-chip-btn" type="button">↺</button>
+              </div>
+              <div id="verify-code-status" class="status-line hidden-block"></div>
+            </div>
+          </div>
+
+          <div class="settings-block">
+            <div class="field-label" data-i18n="sec_auth_methods">Способы входа</div>
+            <div id="auth-methods-list" class="settings-list-rows"></div>
+            <div id="auth-methods-status" class="status-line hidden-block"></div>
+          </div>
+        </div>
+
+        <!-- Section 2: Security, Sudo & Sessions -->
+        <div class="settings-panel hidden-block" data-panel="security">
+          <h2 class="settings-h2" data-i18n="sec_nav_security">Безопасность и сессии</h2>
+          <p class="settings-sub" data-i18n="sec_sub_security">Защищённый режим (sudo), смена пароля, 2FA-фундамент и активные сеансы.</p>
+
+          <div class="settings-block">
+            <div class="settings-row-between">
+              <div>
+                <div class="field-label" data-i18n="sudo_title">Подтверждение доступа (15 мин)</div>
+                <div id="sudo-status-text" class="field-hint" data-i18n="sudo_inactive">Не подтверждён</div>
+              </div>
+              <div class="settings-btn-row">
+                <button id="btn-sudo-exit" class="ws-chip-btn hidden-block" type="button" data-i18n="sudo_exit">Завершить защищённый режим</button>
+              </div>
+            </div>
+            <div id="sudo-verify-form" class="path-picker-row" style="margin-top:10px;">
+              <div class="pw-input-wrap" style="flex:1;">
+                <input id="inp-sudo-secret" class="field-input" type="password" placeholder="Текущий пароль" data-i18n-placeholder="ph_cur_pw" />
+                <button type="button" class="pw-eye-btn" data-toggle-pw="inp-sudo-secret" aria-label="Показать пароль">👁</button>
+              </div>
+              <button id="btn-sudo-verify" class="ws-chip-btn ws-chip-gold" type="button" data-i18n="sudo_confirm">Подтвердить</button>
+            </div>
+            <div id="sudo-msg" class="status-line hidden-block"></div>
+          </div>
+
+          <div class="settings-block">
+            <div class="field-label" data-i18n="profile_change_pw_btn">Сменить пароль</div>
+            <div class="profile-pw-form">
+              <div class="pw-input-wrap">
+                <input id="inp-cur-pw" class="field-input" type="password" placeholder="Текущий пароль" data-i18n-placeholder="ph_cur_pw" autocomplete="current-password" />
+                <button type="button" class="pw-eye-btn" data-toggle-pw="inp-cur-pw" aria-label="Показать пароль">👁</button>
+              </div>
+              <div class="pw-input-wrap">
+                <input id="inp-new-pw" class="field-input" type="password" placeholder="Новый пароль (8+ символов)" data-i18n-placeholder="ph_new_pw" autocomplete="new-password" />
+                <button type="button" class="pw-eye-btn" data-toggle-pw="inp-new-pw" aria-label="Показать пароль">👁</button>
+              </div>
+              <button id="btn-change-pw" class="ws-chip-btn ws-chip-gold" type="button" data-i18n="btn_save_new_pw">Сохранить новый пароль</button>
+              <div id="profile-pw-status" class="status-line hidden-block"></div>
+            </div>
+          </div>
+
+          <div class="settings-block">
+            <div class="settings-row-between">
+              <div>
+                <div class="field-label">TOTP 2FA</div>
+                <div class="field-hint" data-i18n="totp_v15_note">Не подключена (опциональный второй фактор готовится к v1.5).</div>
+              </div>
+              <span class="fact-badge">v1.5</span>
+            </div>
+          </div>
+
+          <div class="settings-block">
+            <div class="settings-row-between" style="margin-bottom:8px;">
+              <div>
+                <div class="field-label" data-i18n="sessions_title">Активные HttpOnly-сессии</div>
+                <div class="field-hint" data-i18n="sessions_oauth_note">Выход в GraphRAG не разлогинивает вас в Google или GitHub.</div>
+              </div>
+              <button id="btn-revoke-other-sessions" class="ws-chip-btn" type="button" data-i18n="sessions_revoke_others">Завершить все другие</button>
+            </div>
+            <div id="sessions-list" class="settings-list-rows"></div>
+            <div id="sessions-status" class="status-line hidden-block"></div>
+          </div>
+        </div>
+
+        <!-- Section 3: Tokens & BYOK -->
+        <div class="settings-panel hidden-block" data-panel="tokens">
+          <h2 class="settings-h2" data-i18n="sec_nav_tokens">Токены и BYOK</h2>
+          <p class="settings-sub" data-i18n="sec_sub_tokens">Персональные CLI/MCP-токены (PAT), проверка BYOK-ключей (0% наценки) и локальный предохранитель BudgetGuard.</p>
+
+          <form id="index-form" class="settings-block">
+            <div class="field-label" data-i18n="preset_mode_lbl">Режим анализа и индексации</div>
+            <div class="preset-row" role="group">
+              <button type="button" class="preset-btn active" data-preset="hash" data-i18n="preset_fast">Быстро</button>
+              <button type="button" class="preset-btn" data-preset="gemini" data-i18n="preset_smart">Умно (ИИ)</button>
+              <button type="button" class="preset-btn" data-preset="ollama" data-i18n="preset_local">Локально</button>
+            </div>
+            <div id="preset-mode-desc" class="setting-desc" data-i18n="preset_desc_hash">Локальный AST-разбор без API-ключей — работает мгновенно и бесплатно.</div>
+
+            <div class="param-row" style="margin-top:10px;">
+              <div>
+                <label class="field-label" for="sel-provider" data-i18n="lbl_provider">Провайдер эмбеддингов</label>
+                <select id="sel-provider" class="field-select"></select>
+              </div>
+              <div>
+                <label class="field-label" for="sel-model" data-i18n="lbl_model">Модель</label>
+                <select id="sel-model" class="field-select"></select>
+              </div>
+            </div>
+
+            <label class="check-row" id="watch-toggle-row" style="margin-top:10px;">
+              <input id="chk-watch-project" type="checkbox" /> <span data-i18n="lbl_watch">Авто-обновление при сохранении файлов</span>
+            </label>
+
+            <details id="byok-details" class="adv-settings" style="margin-top:8px;">
+              <summary class="adv-summary" data-i18n="byok_summary">Свой API-ключ (BYOK) ▾</summary>
+              <div class="adv-body">
+                <label class="field-label" for="inp-api-key" data-i18n="lbl_apikey">API-ключ для индексации</label>
+                <input id="inp-api-key" class="field-input" type="password" placeholder="AIza... / sk-... / key" autocomplete="new-password" />
+                <div id="custom-baseurl-wrap" class="hidden-block">
+                  <label class="field-label" for="inp-custom-base-url">Base URL (OpenAI-compatible /v1)</label>
+                  <input id="inp-custom-base-url" class="field-input" type="url" placeholder="https://api.provider.com/v1" />
+                </div>
+                <button id="btn-detect-api-key" class="ws-chip-btn" type="button" data-i18n="btn_detect_key">Проверить ключ и загрузить модели</button>
+                <div id="detect-key-status" class="status-line hidden-block"></div>
+              </div>
+            </details>
+
+            <details class="adv-settings" style="margin-top:8px;">
+              <summary class="adv-summary" data-i18n="adv_graph_params">Расширенные параметры поиска (глубина, узлы, баланс) ▾</summary>
+              <div class="adv-body">
+                <div class="param-row">
+                  <div>
+                    <label class="field-label" for="inp-hops" data-i18n="lbl_hops">Глубина</label>
+                    <input id="inp-hops" class="field-input" type="number" min="0" max="3" value="1" />
+                  </div>
+                  <div>
+                    <label class="field-label" for="inp-max-nodes" data-i18n="lbl_nodes">Узлов</label>
+                    <input id="inp-max-nodes" class="field-input" type="number" min="1" max="30" value="8" />
+                  </div>
+                  <div>
+                    <label class="field-label" for="inp-alpha" data-i18n="lbl_alpha">Приоритет смысла (%)</label>
+                    <input id="inp-alpha" class="field-input" type="number" min="0" max="100" step="5" value="70" />
+                  </div>
+                </div>
+                <div class="param-row" style="margin-top:8px;">
+                  <div>
+                    <label class="field-label" for="inp-budget-tokens">Context budget (tokens)</label>
+                    <input id="inp-budget-tokens" class="field-input" type="number" min="500" max="64000" step="500" value="4000" />
+                  </div>
+                  <div>
+                    <label class="field-label" for="sel-llm-model">LLM (answers & review)</label>
+                    <select id="sel-llm-model" class="field-select">
+                      <option value="auto">Auto (active provider)</option>
+                      <option value="gemini">Google Gemini</option>
+                      <option value="openai">OpenAI</option>
+                      <option value="ollama">Ollama (Local)</option>
+                    </select>
+                  </div>
+                </div>
+                <label class="check-row" style="margin-top:8px;">
+                  <input id="chk-generate" type="checkbox" /> <span data-i18n="lbl_generate">Генерировать текстовый ответ ИИ</span>
+                </label>
+              </div>
+            </details>
+
+            <div style="margin-top:12px;">
+              <button id="btn-reindex" class="pill-btn pill-gold" type="submit" data-i18n="btn_reindex">Обновить граф</button>
+              <div id="index-status" class="status-line hidden-block"></div>
+            </div>
+          </form>
+
+          <div class="settings-block">
+            <div class="field-label" data-i18n="pat_create_title">Создать CLI / MCP токен (одноразовый показ)</div>
+            <div class="path-picker-row">
+              <input id="inp-pat-name" class="field-input" type="text" placeholder="cursor-laptop / ci-pr" />
+              <select id="sel-pat-kind" class="field-select" style="max-width:110px;">
+                <option value="cli">CLI</option>
+                <option value="mcp">MCP</option>
+              </select>
+              <select id="sel-pat-ttl" class="field-select" style="max-width:110px;">
+                <option value="7">7d</option>
+                <option value="30">30d</option>
+                <option value="60">60d</option>
+                <option value="90" selected>90d</option>
+              </select>
+              <button id="btn-create-pat" class="ws-chip-btn ws-chip-gold" type="button" data-i18n="pat_create_btn">Создать</button>
+            </div>
+            <div id="pat-secret-once" class="status-line hidden-block"></div>
+            <div id="pat-list" class="settings-list-rows" style="margin-top:10px;"></div>
+            <button id="btn-revoke-all-pats" class="ws-chip-btn" type="button" style="margin-top:10px;" data-i18n="pat_revoke_all">Отозвать все токены (sudo)</button>
+          </div>
+
+          <div class="settings-block">
+            <div class="settings-row-between" style="margin-bottom:10px;">
+              <div class="field-label" data-i18n="byok_grid_title">AI и Embedding провайдеры (BYOK · 0% наценки)</div>
+              <span class="fact-badge fact-badge-gold">BYOK 0%</span>
+            </div>
+            <div id="byok-provider-cards" class="byok-provider-cards">
+              <button type="button" class="byok-provider-card active" data-byok-prov="gemini">
+                <span class="byok-prov-name">Google Gemini</span>
+                <span class="byok-prov-meta">LLM + Embeddings</span>
+              </button>
+              <button type="button" class="byok-provider-card" data-byok-prov="openai">
+                <span class="byok-prov-name">OpenAI</span>
+                <span class="byok-prov-meta">LLM + Embeddings</span>
+              </button>
+              <button type="button" class="byok-provider-card" data-byok-prov="mistral">
+                <span class="byok-prov-name">Mistral</span>
+                <span class="byok-prov-meta">codestral-embed</span>
+              </button>
+              <button type="button" class="byok-provider-card" data-byok-prov="voyage">
+                <span class="byok-prov-name">Voyage AI</span>
+                <span class="byok-prov-meta">voyage-code-3</span>
+              </button>
+              <button type="button" class="byok-provider-card" data-byok-prov="jina">
+                <span class="byok-prov-name">Jina AI</span>
+                <span class="byok-prov-meta">jina-embeddings-v3</span>
+              </button>
+              <button type="button" class="byok-provider-card" data-byok-prov="cohere">
+                <span class="byok-prov-name">Cohere</span>
+                <span class="byok-prov-meta">embed-v4.0</span>
+              </button>
+              <button type="button" class="byok-provider-card" data-byok-prov="ollama">
+                <span class="byok-prov-name">Ollama (Local)</span>
+                <span class="byok-prov-meta">100% Offline</span>
+              </button>
+              <button type="button" class="byok-provider-card" data-byok-prov="openai-compat">
+                <span class="byok-prov-name">Custom (OpenAI API)</span>
+                <span class="byok-prov-meta">Any compatible URL</span>
+              </button>
+            </div>
+            <div class="byok-detail-box">
+              <div class="field-label" id="byok-selected-label">Google Gemini · API Key</div>
+              <div class="path-picker-row">
+                <div class="pw-input-wrap" style="flex:1;">
+                  <input id="inp-byok-check-key" class="field-input" type="password" placeholder="Вставьте API-ключ для проверки формата" data-i18n-placeholder="ph_byok_key" />
+                  <button type="button" class="pw-eye-btn" data-toggle-pw="inp-byok-check-key" aria-label="Показать ключ">👁</button>
+                </div>
+                <button id="btn-byok-check" class="ws-chip-btn ws-chip-gold" type="button" data-i18n="byok_verify_btn">Проверить</button>
+              </div>
+              <div id="byok-check-status" class="status-line hidden-block"></div>
+            </div>
+            <div class="field-hint" style="margin-top:8px;" data-i18n="finops_disclaimer">Оценка локального предохранителя (BudgetGuard). Не является счётом провайдера. При 100% — drop-to-light-review.</div>
+          </div>
+        </div>
+
+        <!-- Section 4: Spaces & Clients -->
+        <div class="settings-panel hidden-block" data-panel="spaces">
+          <h2 class="settings-h2" data-i18n="sec_nav_spaces">Пространства и клиенты</h2>
+          <p class="settings-sub" data-i18n="sec_sub_spaces">Квоты облачных пространств и подключённые репозитории (локальные репо безлимитны).</p>
+
+          <div class="settings-block">
+            <div class="settings-row-between">
+              <div class="field-label" data-i18n="spaces_quota_lbl">Использование облачных пространств</div>
+              <span id="spaces-quota-numbers" class="settings-val-mono tabular-nums">0 / 0</span>
+            </div>
+            <div class="quota-bar-track"><div id="spaces-quota-bar" class="quota-bar-fill"></div></div>
+            <div id="spaces-quota-hint" class="field-hint" style="margin-top:6px;"></div>
+          </div>
+
+          <div class="settings-block">
+            <div class="field-label" data-i18n="profile_projects_lbl">Подключённые проекты</div>
+            <div id="profile-projects-list" class="profile-projects-list"></div>
+          </div>
+        </div>
+
+        <!-- Section 5: Notifications & Privacy -->
+        <div class="settings-panel hidden-block" data-panel="privacy">
+          <h2 class="settings-h2" data-i18n="sec_nav_privacy">Уведомления и приватность</h2>
+          <p class="settings-sub" data-i18n="sec_sub_privacy">Почтовые уведомления и строгий opt-in контроль телеметрии (DO_NOT_TRACK / --offline).</p>
+
+          <div class="settings-block settings-list-rows">
+            <label class="pref-row"><input id="chk-offline-mode" type="checkbox" /> <span>Strict Offline / Air-Gap mode (--offline, block cloud requests)</span></label>
+            <label class="pref-row"><input type="checkbox" checked disabled /> <span data-i18n="pref_sec">Security &amp; Auth (вход, смена пароля, отзыв токена) — всегда вкл.</span></label>
+            <label class="pref-row"><input type="checkbox" checked disabled /> <span data-i18n="pref_bill">Биллинг и оплата (чеки, past_due, возвраты) — всегда вкл.</span></label>
+            <label class="pref-row"><input id="chk-pref-cost80" type="checkbox" /> <span data-i18n="pref_cost80">Предупреждение при достижении 80% cost-cap</span></label>
+            <label class="pref-row"><input id="chk-pref-marketing" type="checkbox" /> <span data-i18n="pref_mkt">Новости продукта и релизы (opt-in)</span></label>
+            <label class="pref-row">
+              <input id="chk-pref-telemetry" type="checkbox" />
+              <span id="lbl-pref-telemetry" data-i18n="pref_tel">Анонимная телеметрия производительности (по умолчанию выкл.)</span>
+            </label>
+            <div id="pref-dnt-note" class="field-hint"></div>
+          </div>
+        </div>
+
+        <!-- Section 6: Subscription & GDPR Data -->
+        <div class="settings-panel hidden-block" data-panel="billing_data">
+          <h2 class="settings-h2" data-i18n="sec_nav_billing_data">Подписка и данные</h2>
+          <p class="settings-sub" data-i18n="sec_sub_billing_data">Статус Paddle, экспорт данных по GDPR (ст. 15/20) и удаление аккаунта.</p>
+
+          <div class="settings-block">
+            <div class="settings-row-between">
+              <div>
+                <div class="field-label" data-i18n="sub_current_lbl">Текущая подписка</div>
+                <div id="settings-billing-summary" class="field-hint">Free Local ($0)</div>
+              </div>
+              <div class="settings-btn-row">
+                <button id="btn-open-billing-modal" class="pill-btn pill-gold" type="button" data-i18n="pop_change_plan">Сменить тариф</button>
+                <button id="btn-refresh-entitlements" class="ws-chip-btn" type="button">Refresh Entitlements</button>
+                <button id="btn-paddle-portal" class="ws-chip-btn" type="button">Customer Portal Paddle</button>
+              </div>
+            </div>
+            <div id="portal-status" class="status-line hidden-block"></div>
+            <div class="pro-gate-row">
+              <span>Cloud Sync · Deep AI Delta Review · Team Spaces</span>
+              <span class="pro-badge-pill">PRO</span>
+            </div>
+          </div>
+
+          <div class="settings-block">
+            <div class="settings-row-between">
+              <div>
+                <div class="field-label" data-i18n="gdpr_export_title">Экспорт персональных данных (GDPR ст. 15 и 20)</div>
+                <div class="field-hint" data-i18n="gdpr_export_desc">ZIP-архив без хэшей паролей, session ID, открытых BYOK-ключей и исходного кода.</div>
+              </div>
+              <button id="btn-gdpr-export" class="ws-chip-btn ws-chip-gold" type="button" data-i18n="gdpr_export_btn">Скачать .zip</button>
+            </div>
+          </div>
+
+          <div class="settings-block settings-danger-zone">
+            <div class="settings-row-between">
+              <div>
+                <div class="field-label" style="color:#ef4444;" data-i18n="profile_delete_summary">Удалить аккаунт</div>
+                <div class="field-hint" data-i18n="danger_zone_desc">Необратимо удаляет облачные пространства, токены и отзывает лицензии.</div>
+              </div>
+              <button id="btn-open-delete-dialog" class="ws-chip-btn btn-danger" type="button" data-i18n="btn_delete_acc">Удалить</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 7: IDE Integration (MCP + Open-in-IDE) -->
+        <div class="settings-panel hidden-block" data-panel="ide">
+          <h2 class="settings-h2" data-i18n="sec_nav_ide">IDE Integration</h2>
+          <p class="settings-sub" data-i18n="sec_sub_ide">Default editor for 'Open in IDE', installed IDE auto-detection, and 1-click MCP setup.</p>
+
+          <div class="settings-block">
+            <label class="field-label" for="sel-default-ide" data-i18n="lbl_default_ide">Preferred IDE (Open in IDE)</label>
+            <div class="path-picker-row">
+              <select id="sel-default-ide" class="field-select">
+                <option value="auto">Auto-detect</option>
+                <option value="antigravity">Google Antigravity (agy)</option>
+                <option value="cursor">Cursor</option>
+                <option value="vscode">VS Code</option>
+                <option value="windsurf">Windsurf / Devin Desktop</option>
+                <option value="jetbrains">JetBrains (PyCharm / IDEA)</option>
+                <option value="zed">Zed</option>
+              </select>
+              <button id="btn-detect-ides" class="ws-chip-btn ws-chip-gold" type="button" data-i18n="btn_detect_ides">Detect IDEs</button>
+            </div>
+            <div id="ide-detect-list" class="settings-list-rows" style="margin-top:10px;"></div>
+          </div>
+
+          <div class="settings-block">
+            <label class="field-label" for="inp-ide-cli-override" data-i18n="lbl_ide_override">Manual IDE executable / CLI path (optional)</label>
+            <div class="path-picker-row">
+              <input id="inp-ide-cli-override" class="field-input" type="text" placeholder="C:\Users\...\agy.exe or cursor" />
+              <button id="btn-save-ide-prefs" class="ws-chip-btn ws-chip-gold" type="button" data-i18n="btn_save">Save</button>
+            </div>
+            <div id="ide-prefs-status" class="status-line hidden-block"></div>
+          </div>
+
+          <div class="settings-block">
+            <div class="settings-row-between">
+              <div>
+                <div class="field-label">MCP Server (Model Context Protocol)</div>
+                <div class="field-hint">Safe atomic JSON/JSONC patching with .bak backup and 5-step Health Check.</div>
+              </div>
+              <button id="btn-settings-open-mcp" class="pill-btn pill-gold" type="button" data-i18n="btn_open_mcp_wizard">Configure & Verify MCP</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 8: General & Appearance -->
+        <div class="settings-panel hidden-block" data-panel="general">
+          <h2 class="settings-h2" data-i18n="sec_nav_general">General & Appearance</h2>
+          <p class="settings-sub" data-i18n="sec_sub_general">Language, color theme, and Desktop startup behavior.</p>
+
+          <div class="settings-block">
+            <label class="field-label" for="sel-settings-lang" data-i18n="lbl_language">Language</label>
+            <select id="sel-settings-lang" class="field-select">
+              <option value="en">English (EN)</option>
+              <option value="ru">Русский (RU)</option>
+              <option value="uk">Українська (UK)</option>
+            </select>
+          </div>
+
+          <div class="settings-block">
+            <label class="field-label" for="sel-settings-theme" data-i18n="lbl_theme">Theme</label>
+            <select id="sel-settings-theme" class="field-select">
+              <option value="dark">Obsidian & Gold (Dark)</option>
+              <option value="light">Ivory & Gold (Light)</option>
+            </select>
+          </div>
+
+          <div class="settings-block">
+            <label class="field-label" for="sel-settings-startup" data-i18n="lbl_startup_mode">On Desktop Startup</label>
+            <select id="sel-settings-startup" class="field-select">
+              <option value="hub">Show Project Hub (ask/choose project)</option>
+              <option value="last">Open last project automatically</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="settings-dirty-dialog" class="ws-modal ws-modal-global hidden-block" role="dialog" aria-modal="true" aria-label="Unsaved changes">
+      <div class="ws-modal-card" style="max-width:420px;">
+        <div class="drawer-header">
+          <h2 class="drawer-title">Unsaved changes</h2>
+        </div>
+        <div class="modal-body">
+          <p class="field-hint">You have unsaved changes in Settings. Save before closing?</p>
+          <div class="modal-actions">
+            <button id="btn-dirty-save" class="pill-btn pill-gold" type="button">Save changes</button>
+            <button id="btn-dirty-discard" class="ws-chip-btn btn-danger" type="button">Discard</button>
+            <button id="btn-dirty-keep" class="ws-chip-btn" type="button">Keep editing</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Strict Blocking AlertDialog for Account Deletion (No backdrop click close) -->
+  <div id="delete-account-alertdialog" class="ws-modal ws-modal-global hidden-block" role="alertdialog" aria-modal="true" aria-labelledby="del-dlg-title">
+    <div class="ws-modal-card">
+      <div class="drawer-header">
+        <h2 id="del-dlg-title" class="drawer-title" style="color:#ef4444;" data-i18n="profile_delete_summary">Удалить аккаунт</h2>
+      </div>
+      <div class="modal-body">
+        <p class="field-hint" style="overflow-wrap:anywhere;" data-i18n="del_dlg_warn">Действие необратимо. Активные лицензии GR-LOCAL и сессии будут отозваны. Paddle (как MoR) хранит финансовые записи 5 лет по закону (ст. 17(3)(b) GDPR).</p>
+        <label class="field-label" for="sel-del-sub-mode" data-i18n="del_sub_mode_lbl">При активной подписке:</label>
+        <select id="sel-del-sub-mode" class="field-select">
+          <option value="end_of_period" data-i18n="del_mode_eop">Отменить в конце периода</option>
+          <option value="immediately" data-i18n="del_mode_imm">Отменить немедленно и удалить</option>
+        </select>
+        <label class="terms-check-row">
+          <input id="chk-del-irreversible" type="checkbox" />
+          <span data-i18n="del_chk_irrev">Я понимаю, что удаление аккаунта и облачных данных необратимо.</span>
+        </label>
+        <label class="field-label" for="inp-delete-confirm-email" style="margin-top:8px;" data-i18n="profile_delete_hint">Введите ваш email для подтверждения:</label>
+        <input id="inp-delete-confirm-email" class="field-input" type="email" placeholder="you@company.com" />
+        <div id="profile-delete-status" class="status-line hidden-block"></div>
+        <div class="modal-actions" style="margin-top:14px;">
+          <button id="btn-cancel-delete-dialog" class="ws-chip-btn" type="button" data-i18n="btn_cancel">Отмена</button>
+          <button id="btn-delete-account" class="ws-chip-btn btn-danger" type="button" data-i18n="btn_delete_acc">Удалить навсегда</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dedicated Modal: Subscription & Billing Plans -->
+  <div id="billing-modal" class="ws-modal ws-modal-global hidden-block" role="dialog" aria-modal="true" aria-label="Подписка и тарифы">
+    <div class="ws-modal-card">
+      <div class="drawer-header">
+        <h2 class="drawer-title" data-i18n="tab_billing">Подписка и тарифы</h2>
+        <button id="btn-close-billing-modal" class="close-btn" type="button" aria-label="Close billing modal">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="plans-section-title" data-i18n="lbl_plans">Тарифные планы · Paddle (Apple Pay / Google Pay / Карты)</div>
+        <div id="billing-plans-list" class="plans-grid"></div>
+        <div id="billing-status" class="status-line hidden-block"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AI Support Chat Widget (Triggered cleanly from Topbar, zero bottom overlap) -->
+
+  <section id="support-widget" class="support-widget hidden-block" aria-label="AI-поддержка GraphRAG">
+    <div class="drawer-header">
+      <div class="support-head-left">
+        <h2 class="drawer-title">GraphRAG AI Support</h2>
+        <span id="support-mode-badge" class="support-mode-badge">KB</span>
+      </div>
+      <button id="btn-close-support" class="close-btn" type="button" aria-label="Close support chat">×</button>
+    </div>
+
+    <div id="support-messages" class="support-messages"></div>
+    <div id="support-suggestions" class="support-suggestions"></div>
+    <div id="support-file-chip" class="support-file-chip hidden-block">
+      <span id="support-file-name"></span>
+      <button id="btn-support-clear-file" class="support-file-clear" type="button" aria-label="Убрать файл">×</button>
+    </div>
+
+    <form id="form-support-chat" class="support-form">
+      <input
+        id="inp-support-file"
+        type="file"
+        class="hidden-block"
+        accept=".png,.jpg,.jpeg,.webp,.gif,.md,.txt,.py,.log,.json,.yaml,.yml,.toml,.csv"
+      />
+      <button id="btn-support-attach" class="ws-chip-btn ws-chip-icon" type="button" title="Прикрепить фото или файл (.md, .txt, .py, .log)" aria-label="Прикрепить файл">📎</button>
+      <input
+        id="inp-support-msg"
+        class="field-input"
+        type="text"
+        placeholder="Вопрос или прикрепите файл..."
+        autocomplete="off"
+      />
+      <button id="btn-support-send" class="pill-btn pill-gold" type="submit">→</button>
+    </form>
+  </section>
+
+  <!-- Global Human-Readable Toast Notifications -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="/static/shared/vendor/mermaid.min.js"></script>
+  <script src="/static/shared/diagram_studio.js?v=20261222_s0010"></script>
+  <script src="/static/site/i18n.js?v=20261222_s0010"></script>
+  <script src="/static/site/liquid_gold_gl.js?v=20261222_s0010"></script>
+  <script src="/static/site/hero3d.js?v=20261222_s0010"></script>
+  <script src="/static/site/workspace.js?v=20261222_s0010"></script>
+</body>
+</html>
